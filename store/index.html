@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UMBRYL STORE — Precision Tools, Hardware Gear &amp; Apparel</title>
+  <meta name="description" content="Shop first-run UMBRYL precision tools, Labs hardware components, heavyweight technical apparel, and Studio editions at store.umbryl.com." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="UMBRYL STORE — Precision Gear &amp; First-Run Drops" />
+  <meta property="og:description" content="Direct storefront for UMBRYL precision bench tools, modular components, apparel, and Studio releases." />
+  <meta property="og:image" content="https://umbryl.com/assets/store-gear.jpg" />
+  <meta property="og:url" content="https://store.umbryl.com/" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/umbryl.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" data-umbryl-nav="home" class="brand-lockup" aria-label="UMBRYL home">
+        <img src="/umbryl-symbol.png" alt="UMBRYL eclipse mark" class="brand-mark" width="30" height="30" />
+        <span class="brand-text-group">
+          <span class="brand-wordmark">UMBRYL</span>
+          <span class="brand-division">STORE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" data-umbryl-nav="home" class="nav-link">Overview</a>
+        <a href="/labs/" data-umbryl-nav="labs" class="nav-link">Labs</a>
+        <a href="/studio/" data-umbryl-nav="studio" class="nav-link">Studio</a>
+        <a href="/store/" data-umbryl-nav="store" class="nav-link is-active" aria-current="page">Store</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="store-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Jump</span>
+          <span class="nav-cmd-kbd">⌘K</span>
+        </button>
+
+        <button id="open-cart-btn" type="button" class="nav-cart-btn" data-open-cart aria-label="Open reserve bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Bag</span>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </button>
+
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-list">
+        <a href="/" data-umbryl-nav="home" class="mobile-nav-link">
+          <span>Overview</span>
+          <span class="mobile-nav-host">umbryl.com</span>
+        </a>
+        <a href="/labs/" data-umbryl-nav="labs" class="mobile-nav-link">
+          <span>Labs</span>
+          <span class="mobile-nav-host">labs.umbryl.com</span>
+        </a>
+        <a href="/studio/" data-umbryl-nav="studio" class="mobile-nav-link">
+          <span>Studio</span>
+          <span class="mobile-nav-host">studio.umbryl.com</span>
+        </a>
+        <a href="/store/" data-umbryl-nav="store" class="mobile-nav-link is-active">
+          <span>Store</span>
+          <span class="mobile-nav-host">store.umbryl.com</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Compact Featured-Drop Banner so the catalog sits immediately above the fold -->
+    <section class="hero-store-compact">
+      <div class="container">
+        <div class="store-banner">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.75rem;">UMBRYL // STORE · DROP 01 FIRST RUN</div>
+            <h1 class="store-banner-title">Precision gear, direct from the workshop.</h1>
+            <p class="store-banner-sub">
+              Machined bench tools, UMBRYL Labs hardware components, 480gsm shop apparel, and Studio editions. Reserve your allocation with zero upfront charge.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" id="store-browse-btn" class="btn btn-primary btn-sm">Shop Drop 01</a>
+              <button type="button" id="store-hero-bag-btn" class="btn btn-secondary btn-sm" data-open-cart>
+                <span>Reserve Bag (<span data-cart-count>0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <figure class="store-banner-media" style="margin:0;">
+            <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision driver kit, machined titanium enclosure, and folded matte black fabric" width="1376" height="768" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section-tight" style="padding-top:0.5rem;padding-bottom:5rem;" data-filter-root>
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter store catalog">
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Gear (6)</button>
+            <button type="button" class="filter-tab" data-filter="tools" aria-pressed="false">Tools</button>
+            <button type="button" class="filter-tab" data-filter="components" aria-pressed="false">Components</button>
+            <button type="button" class="filter-tab" data-filter="apparel" aria-pressed="false">Apparel</button>
+            <button type="button" class="filter-tab" data-filter="studio" aria-pressed="false">Studio</button>
+          </div>
+
+          <div class="search-field">
+            <label for="store-search" class="sr-only">Search catalog</label>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input id="store-search" type="search" data-filter-search placeholder="Search tools, hoodie, enclosure..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <article
+            class="product-card"
+            data-product-card
+            data-category="tools"
+            data-category-label="Tools"
+            data-sku="UMB-TL-01"
+            data-name="Machined Precision Driver Kit"
+            data-price="95"
+            data-variant-label="Bit Pack"
+            data-variants="Precision 12-Bit, Torx + Hex 24-Bit"
+            data-summary="CNC-machined 6061-T6 knurled aluminum driver with ceramic swivel cap, magnetic S2 steel dock, and zero-wobble hex collet."
+            data-specs="Body:CNC 6061-T6 Aluminum|Bits:Hardened S2 Tool Steel|Finish:Matte Black Type III|Origin:UMBRYL Labs"
+            data-search="machined precision driver kit screwdriver tools s2 steel aluminum bench"
+          >
+            <div class="product-visual">
+              <img src="/assets/store-gear.jpg" alt="Machined Precision Driver Kit" />
+              <span class="product-sku-overlay">UMB-TL-01</span>
+              <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Tools // Labs Hardware</div>
+              <h2 class="product-name">Machined Precision Driver Kit</h2>
+              <p class="product-summary">
+                Knurled billet aluminum driver with ceramic bearing cap and weighted magnetic S2 steel bit dock.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$95</span>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag>Reserve</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-product-card
+            data-category="components"
+            data-category-label="Components"
+            data-sku="UMB-LB-02"
+            data-name="Modular Carbon Rail Starter Kit"
+            data-price="165"
+            data-variant-label="Rod Length"
+            data-variants="300mm Standard, 450mm Extended"
+            data-summary="Dual 15mm matte carbon rods paired with CNC aluminum rail blocks, quick-lock thumbscrews, and 1/4-20 + M4 mounting plates."
+            data-specs="Rods:15mm 3K Matte Carbon|Clamps:6061-T6 Anodized|Threads:1/4-20 &amp; M4 Grid|Program:LAB-01"
+            data-search="modular carbon rail starter kit field rig clamps mounting components labs"
+          >
+            <div class="product-visual">
+              <img src="/assets/labs-hardware.jpg" alt="Modular Carbon Rail Starter Kit" />
+              <span class="product-sku-overlay">UMB-LB-02</span>
+              <span class="status-badge status-badge--active product-status-overlay">Pre-Order</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Components // Field Rigs</div>
+              <h2 class="product-name">Modular Carbon Rail Starter Kit</h2>
+              <p class="product-summary">
+                15mm carbon rod chassis with knurled CNC clamps and multi-thread accessory plates for sensors and rigs.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$165</span>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag>Reserve</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-product-card
+            data-category="components"
+            data-category-label="Components"
+            data-sku="UMB-LB-04"
+            data-name="Billet Field Enclosure Case"
+            data-price="78"
+            data-variant-label="Finish"
+            data-variants="Matte Obsidian, Brushed Titanium"
+            data-summary="Bead-blasted CNC aluminum protective enclosure with chamfered bevels, recessed stainless Torx fasteners, and perimeter silicone weather seal."
+            data-specs="Shell:Bead-Blasted Billet|Seal:IP54 Silicone Gasket|Hardware:Torx T8 Stainless|Weight:185g"
+            data-search="billet field enclosure case titanium aluminum electronics shell components"
+          >
+            <div class="product-visual">
+              <img src="/assets/store-enclosure.jpg" alt="Billet Field Enclosure Case" />
+              <span class="product-sku-overlay">UMB-LB-04</span>
+              <span class="status-badge status-badge--active product-status-overlay">Pre-Order</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Components // Enclosures</div>
+              <h2 class="product-name">Billet Field Enclosure Case</h2>
+              <p class="product-summary">
+                Machined aluminum electronics enclosure with chamfered bevels, Torx hardware, and replaceable weather seal.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$78</span>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag>Reserve</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-product-card
+            data-category="apparel"
+            data-category-label="Apparel"
+            data-sku="UMB-AP-01"
+            data-name="Heavyweight Obsidian Shop Hoodie"
+            data-price="88"
+            data-variant-label="Select Size"
+            data-variants="S, M, L, XL, XXL"
+            data-summary="480gsm structured cotton-fleece pullover in deep matte black with raglan sleeve mobility, reinforced seams, and hidden utility pocket."
+            data-specs="Fabric:480gsm Combed Cotton|Color:Obsidian Matte Black|Construction:Double-Needle Raglan|Fit:Structured Boxy"
+            data-search="heavyweight obsidian shop hoodie apparel black sweatshirt clothing size"
+            data-reveal
+          >
+            <div class="product-visual">
+              <img src="/assets/store-hoodie.jpg" alt="Heavyweight Obsidian Shop Hoodie" loading="lazy" />
+              <span class="product-sku-overlay">UMB-AP-01</span>
+              <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Apparel // Shop Uniform</div>
+              <h2 class="product-name">Heavyweight Obsidian Shop Hoodie</h2>
+              <p class="product-summary">
+                480gsm structured matte fleece pullover with reinforced cuffs, raglan shoulders, and concealed zip pocket.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$88</span>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag data-choose-variant>Select Size</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-product-card
+            data-category="tools"
+            data-category-label="Tools"
+            data-sku="UMB-TL-03"
+            data-name="Anti-Static Obsidian Bench Mat"
+            data-price="48"
+            data-variant-label="Size"
+            data-variants="900x400mm Full Desk, 600x350mm Bench"
+            data-summary="Vulcanized matte ESD work mat engineered for soldering, hardware assembly, and clean mouse tracking with molded top-edge magnetic parts trays."
+            data-specs="Surface:Matte Anti-Glare ESD|Trays:10 Recessed Parts Compartments|Heat Rating:Up to 260°C|Thickness:4mm High-Density"
+            data-search="anti-static obsidian bench mat desk pad workstation tools soldering esd"
+            data-reveal
+          >
+            <div class="product-visual">
+              <img src="/assets/store-benchmat.jpg" alt="Anti-Static Obsidian Bench Mat" loading="lazy" />
+              <span class="product-sku-overlay">UMB-TL-03</span>
+              <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Tools // Bench Surface</div>
+              <h2 class="product-name">Anti-Static Obsidian Bench Mat</h2>
+              <p class="product-summary">
+                Heat-resistant matte ESD assembly surface with molded screw trays for electronics and rig builds.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$48</span>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag>Reserve</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-product-card
+            data-category="studio"
+            data-category-label="Studio Edition"
+            data-sku="UMB-ST-01"
+            data-name="Studio Founding Supporter Pass"
+            data-price="35"
+            data-variant-label="Edition"
+            data-variants="Digital Key, Milled Titanium Token"
+            data-summary="Early access pass to UMBRYL Studio game playtests, digital soundtrack stems, wallpaper pack, and founding supporter credit in Project Umbra."
+            data-specs="Includes:Early Playtest Builds|Bonus:Hi-Res Asset &amp; Audio Pack|Credits:Founding Supporter Tag|Edition:Digital or Titanium Card"
+            data-search="studio founding supporter pass game project umbra digital edition titanium keycard software"
+            data-reveal
+          >
+            <div class="product-visual">
+              <img src="/assets/store-studio-pass.jpg" alt="Studio Founding Supporter Pass milled titanium keycard" loading="lazy" />
+              <span class="product-sku-overlay">UMB-ST-01</span>
+              <span class="status-badge status-badge--active product-status-overlay">Limited</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Studio // Collector Edition</div>
+              <h2 class="product-name">Studio Founding Supporter Pass</h2>
+              <p class="product-summary">
+                Priority access to Studio game playtests, soundtrack stems, and founding credits — optional milled titanium token.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$35</span>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag data-choose-variant>Options</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="empty-catalog" data-empty-state hidden>
+            <p style="margin:0;">No items match your current filter or search term. Try clearing the search box or switching categories.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="principles-grid">
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">DIRECT FULFILLMENT</div>
+            <h3>Small-batch numbered runs</h3>
+            <p>We produce in focused batches so every tool, mount, and garment passes hands-on inspection before shipping.</p>
+          </article>
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">SERVICEABLE GEAR</div>
+            <h3>Standard fasteners &amp; spare parts</h3>
+            <p>No glued housings or proprietary screws. UMBRYL hardware is built to be opened, repaired, and upgraded.</p>
+          </article>
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">DIRECT SUPPORT</div>
+            <h3>Talk to the builders</h3>
+            <p>Questions about bulk team kits, custom machining, or order reservations? Email <a href="mailto:hello@umbryl.com" style="text-decoration:underline;color:#fff;">hello@umbryl.com</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" data-umbryl-nav="home" class="brand-lockup" aria-label="UMBRYL home">
+            <img src="/umbryl-symbol.png" alt="UMBRYL mark" class="brand-mark" width="26" height="26" />
+            <span class="brand-text-group">
+              <span class="brand-wordmark">UMBRYL</span>
+              <span class="brand-division">STORE</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Direct storefront for UMBRYL precision tools, Labs hardware, apparel, and Studio drops.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">UMBRYL Ecosystem</h3>
+          <ul class="footer-links">
+            <li><a href="/" data-umbryl-nav="home">UMBRYL Core (umbryl.com)</a></li>
+            <li><a href="/labs/" data-umbryl-nav="labs">UMBRYL Labs (labs.umbryl.com)</a></li>
+            <li><a href="/studio/" data-umbryl-nav="studio">UMBRYL Studio (studio.umbryl.com)</a></li>
+            <li><a href="/store/" data-umbryl-nav="store">UMBRYL Store (store.umbryl.com)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Storefront</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog">Full Catalog</a></li>
+            <li><a href="/labs/" data-umbryl-nav="labs">Upcoming Hardware</a></li>
+            <li><a href="/studio/" data-umbryl-nav="studio">Studio Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Order Support</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@umbryl.com?subject=UMBRYL%20Store%20Order%20Inquiry">hello@umbryl.com</a></li>
+            <li><a href="mailto:hello@umbryl.com?subject=Bulk%20or%20Team%20Order">Team &amp; Bulk Orders</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year></span> UMBRYL STORE. All rights reserved.</span>
+        <span>STORE.UMBRYL.COM · DIRECT GEAR</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="overlay-backdrop" class="overlay-backdrop"></div>
+
+  <!-- Slide-Over Reserve Bag / Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Reserve bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Reserve Bag</h2>
+      <button type="button" class="icon-close-btn" data-close-cart aria-label="Close reserve bag">&times;</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-subtotal">
+        <span>Estimated Subtotal</span>
+        <strong id="cart-subtotal">$0</strong>
+      </div>
+      <p class="drawer-note">
+        First-run reservations hold your spot in line with zero upfront charge. We will email a direct checkout link when your batch ships.
+      </p>
+      <button id="cart-reserve-btn" type="button" class="btn btn-primary btn-full">Email Reservation</button>
+      <button id="cart-copy-btn" type="button" class="btn btn-secondary btn-full">Copy Summary</button>
+      <div id="cart-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <!-- Quick-View Spec & Variant Modal -->
+  <div id="spec-modal" class="spec-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="modal-product-sku" class="program-id"></div>
+        <h2 id="modal-product-title" class="drawer-title" style="margin-top:0.25rem;"></h2>
+      </div>
+      <button type="button" class="icon-close-btn" data-close-modal aria-label="Close specifications">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="modal-product-desc" style="margin:0 0 1.25rem;color:var(--text-secondary);font-size:0.95rem;line-height:1.65;"></p>
+      <div id="modal-variant-section" class="variant-section" hidden>
+        <span id="modal-variant-label" class="variant-label">Select Option</span>
+        <div id="modal-variant-group" class="variant-group"></div>
+      </div>
+      <div id="modal-product-specs" class="spec-list" style="margin-bottom:1.5rem;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
+        <span id="modal-product-price" class="product-price" style="font-size:1.25rem;"></span>
+        <button id="modal-add-btn" type="button" class="btn btn-primary">Add to Reserve Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/umbryl.js" defer></script>
+</body>
+</html>

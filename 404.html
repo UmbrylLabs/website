@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 — Page Not Found | UMBRYL</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/umbryl.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" data-umbryl-nav="home" class="brand-lockup" aria-label="UMBRYL home">
+        <img src="/umbryl-symbol.png" alt="UMBRYL eclipse mark" class="brand-mark" width="30" height="30" />
+        <span class="brand-wordmark">UMBRYL</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" data-umbryl-nav="home" class="nav-link">Overview</a>
+        <a href="/labs/" data-umbryl-nav="labs" class="nav-link">Labs</a>
+        <a href="/studio/" data-umbryl-nav="studio" class="nav-link">Studio</a>
+        <a href="/store/" data-umbryl-nav="store" class="nav-link">Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding:7rem 0;">
+      <div class="container" style="max-width:680px;">
+        <div class="eyebrow">ERROR 404 // SIGNAL LOST</div>
+        <h1 class="hero-title" style="font-size:clamp(2.2rem,4vw,3.4rem);">That coordinate does not exist.</h1>
+        <p class="hero-subtitle">
+          The page you requested has moved or isn't published yet. Jump back into the UMBRYL ecosystem below.
+        </p>
+        <div class="hero-actions">
+          <a href="/" data-umbryl-nav="home" class="btn btn-primary">UMBRYL Home</a>
+          <a href="/labs/" data-umbryl-nav="labs" class="btn btn-secondary">Labs</a>
+          <a href="/studio/" data-umbryl-nav="studio" class="btn btn-secondary">Studio</a>
+          <a href="/store/" data-umbryl-nav="store" class="btn btn-secondary">Store</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span data-year></span> UMBRYL. All rights reserved.</span>
+        <span>PERFORMANCE TECH · NO COMPROMISE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/scripts/umbryl.js" defer></script>
+</body>
+</html>

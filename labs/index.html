@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UMBRYL LABS — Physical Products &amp; Hardware R&amp;D</title>
+  <meta name="description" content="UMBRYL Labs develops physical products, robotics platforms, CNC-machined field rigs, and durable shop hardware in-house." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="UMBRYL LABS — Physical Products &amp; Hardware R&amp;D" />
+  <meta property="og:description" content="Explore active hardware prototypes, mechanical systems, and physical product R&amp;D at labs.umbryl.com." />
+  <meta property="og:image" content="https://umbryl.com/assets/labs-hardware.jpg" />
+  <meta property="og:url" content="https://labs.umbryl.com/" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/umbryl.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" data-umbryl-nav="home" class="brand-lockup" aria-label="UMBRYL home">
+        <img src="/umbryl-symbol.png" alt="UMBRYL eclipse mark" class="brand-mark" width="30" height="30" />
+        <span class="brand-text-group">
+          <span class="brand-wordmark">UMBRYL</span>
+          <span class="brand-division">LABS</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" data-umbryl-nav="home" class="nav-link">Overview</a>
+        <a href="/labs/" data-umbryl-nav="labs" class="nav-link is-active" aria-current="page">Labs</a>
+        <a href="/studio/" data-umbryl-nav="studio" class="nav-link">Studio</a>
+        <a href="/store/" data-umbryl-nav="store" class="nav-link">Store</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="labs-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Search</span>
+          <span class="nav-cmd-kbd">⌘K</span>
+        </button>
+        <a href="#pilot-program" id="labs-pilot-btn" class="btn btn-primary btn-sm nav-desktop-cta">Pilot Testing</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-list">
+        <a href="/" data-umbryl-nav="home" class="mobile-nav-link">
+          <span>Overview</span>
+          <span class="mobile-nav-host">umbryl.com</span>
+        </a>
+        <a href="/labs/" data-umbryl-nav="labs" class="mobile-nav-link is-active">
+          <span>Labs</span>
+          <span class="mobile-nav-host">labs.umbryl.com</span>
+        </a>
+        <a href="/studio/" data-umbryl-nav="studio" class="mobile-nav-link">
+          <span>Studio</span>
+          <span class="mobile-nav-host">studio.umbryl.com</span>
+        </a>
+        <a href="/store/" data-umbryl-nav="store" class="mobile-nav-link">
+          <span>Store</span>
+          <span class="mobile-nav-host">store.umbryl.com</span>
+        </a>
+        <a href="#pilot-program" class="btn btn-primary btn-full" style="margin-top:0.65rem;">Pilot Testing</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-split">
+        <div>
+          <div class="eyebrow">UMBRYL // LABS · LABS.UMBRYL.COM</div>
+          <h1 class="hero-title">Physical products engineered from the bench up.</h1>
+          <p class="hero-subtitle">
+            UMBRYL Labs is our hardware research and development arm. We design, machine, assemble, and stress-test real physical products — from modular field rigs and robotics platforms to precision desk and shop equipment.
+          </p>
+          <div class="hero-actions">
+            <a href="#programs" id="labs-view-programs" class="btn btn-primary">Active Programs</a>
+            <a href="/store/" data-umbryl-nav="store" id="labs-shop-link" class="btn btn-secondary">Shop Ready Hardware</a>
+          </div>
+        </div>
+
+        <figure class="hero-media" style="margin:0;">
+          <div class="hero-media-hud">
+            <span>BENCH FEED // 01</span>
+            <span class="hud-pill">REV B · ACTIVE PROTOTYPING</span>
+          </div>
+          <img src="/assets/labs-hardware.jpg" alt="Precision CNC aluminum and carbon fiber hardware rig prototype on a dark studio workbench" width="1376" height="768" />
+          <figcaption class="hero-media-caption">
+            <span><strong>DIVISION 01 // HARDWARE R&amp;D</strong></span>
+            <span>CAD · CNC · FIELD VALIDATION</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-label="Labs focus specs" class="spec-ribbon">
+      <div class="spec-cell">
+        <div class="spec-label">Primary Materials</div>
+        <div class="spec-value">6061-T6 · Carbon · Ti</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Active Tracks</div>
+        <div class="spec-value">4 Hardware Programs</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Fabrication</div>
+        <div class="spec-value">CNC + Rapid Prototyping</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Release Channel</div>
+        <div class="spec-value">store.umbryl.com</div>
+      </div>
+    </section>
+
+    <section id="programs" class="section" data-filter-root>
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow">IN DEVELOPMENT</div>
+            <h2 class="section-title">Active hardware programs.</h2>
+            <p class="section-lead">
+              Inspect any program dossier to review tolerances, fabrication milestones, and field-test readiness before limited runs launch in the Store.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar" data-reveal>
+          <div class="filter-tabs" role="group" aria-label="Filter hardware programs">
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Programs</button>
+            <button type="button" class="filter-tab" data-filter="rigs" aria-pressed="false">Field Rigs</button>
+            <button type="button" class="filter-tab" data-filter="robotics" aria-pressed="false">Robotics</button>
+            <button type="button" class="filter-tab" data-filter="bench" aria-pressed="false">Shop &amp; Desk</button>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <article
+            class="program-card"
+            data-category="rigs"
+            data-dossier-card
+            data-dossier-code="LAB-01 // MODULAR RIG"
+            data-dossier-title="Modular Rail &amp; Mounting Chassis"
+            data-dossier-summary="Carbon-tube and anodized 6061-T6 aluminum rail architecture engineered for camera sensors, field telemetry boxes, and quick-change shop test fixtures with zero-play knurled locking collars."
+            data-dossier-specs="Rod Standard:15mm 3K Matte Carbon|Machining:CNC 6061-T6 Aluminum|Surface:Type III Hard Black Anodize|Fasteners:M4 &amp; 1/4-20 Stainless|Tolerance:±0.05mm Clamp Bore|Channel:Store Pre-Order"
+            data-dossier-milestones="Parametric CAD &amp; Clamp Geometry:Done|First CNC Anodized Batch:Done|Outdoor Vibration &amp; Thermal Field Test:Active|Numbered Store Production Run:Next"
+            data-reveal
+          >
+            <div class="program-top">
+              <span class="program-id">LAB-01 // MODULAR RIG</span>
+              <span class="status-badge status-badge--active">Field Test</span>
+            </div>
+            <h3>Modular Rail &amp; Mounting Chassis</h3>
+            <p>
+              Carbon-tube and anodized 6061-T6 aluminum rail architecture built for camera sensors, field electronics, and custom test fixtures with tool-free locking collars.
+            </p>
+            <div class="spec-list">
+              <div>
+                <span class="spec-item-label">Structure</span>
+                <span class="spec-item-value">15mm Carbon + 6061-T6</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Finish</span>
+                <span class="spec-item-value">Type III Hard Anodize</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Fasteners</span>
+                <span class="spec-item-value">M4 / 1/4"-20 Stainless</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Target Channel</span>
+                <span class="spec-item-value">Store First-Run</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Inspect Dossier &amp; Milestones</button>
+          </article>
+
+          <article
+            class="program-card"
+            data-category="robotics"
+            data-dossier-card
+            data-dossier-code="LAB-02 // ROBOTICS PLATFORM"
+            data-dossier-title="Compact Autonomous Rover Frame"
+            data-dossier-summary="Serviceable, low-center-of-gravity rover chassis engineered for outdoor autonomy testing, tool-free battery swaps, and clean shielded internal harness routing paired with UMBRYL Studio telemetry."
+            data-dossier-specs="Deck Plates:3mm Carbon + Aluminum Rails|Power Bay:Quick-Release LiFePO4 Cartridge|Telemetry:Studio Link Console Ready|Ingress Seal:Gasketed Electronics Bay|Serviceability:Single Hex Key Teardown|Stage:Rev B Validation"
+            data-dossier-milestones="Chassis Weight &amp; CG Modeling:Done|Rev A Bench Drive Train:Done|Rev B Outdoor Dust &amp; Load Testing:Active|Pilot Kit Allocation:Next"
+            data-reveal
+          >
+            <div class="program-top">
+              <span class="program-id">LAB-02 // ROBOTICS PLATFORM</span>
+              <span class="status-badge status-badge--active">Prototype Rev B</span>
+            </div>
+            <h3>Compact Autonomous Rover Frame</h3>
+            <p>
+              Serviceable, low-center-of-gravity rover chassis engineered for outdoor telemetry testing, quick battery swaps, and clean internal wire routing with Studio companion software.
+            </p>
+            <div class="spec-list">
+              <div>
+                <span class="spec-item-label">Architecture</span>
+                <span class="spec-item-value">Modular Deck Plates</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Power Bay</span>
+                <span class="spec-item-value">Quick-Release LiFePO4</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Telemetry</span>
+                <span class="spec-item-value">Studio Companion Ready</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Stage</span>
+                <span class="spec-item-value">Mechanical Validation</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Inspect Dossier &amp; Milestones</button>
+          </article>
+
+          <article
+            class="program-card"
+            data-category="bench"
+            data-dossier-card
+            data-dossier-code="LAB-03 // WORKSTATION"
+            data-dossier-title="Machined Precision Bit &amp; Driver System"
+            data-dossier-summary="Weighted diamond-knurled billet aluminum driver featuring a ceramic low-friction bearing cap, magnetic 12-bit S2 tool steel dock, and zero-wobble hex collet built for daily electronics teardowns."
+            data-dossier-specs="Body:CNC Billet 6061-T6|Bearing:Sealed Ceramic Swivel|Bits:12x Hardened S2 Tool Steel|Dock:Weighted Neodymium Tray|Weight:142g Balanced Grip|Status:Open for Store Reserve"
+            data-dossier-milestones="Knurl Ergonomics &amp; Balance Study:Done|Ceramic Bearing Endurance Test:Done|Final Packaging &amp; QA Sign-off:Done|First-Run Store Reservation:Active"
+            data-reveal
+          >
+            <div class="program-top">
+              <span class="program-id">LAB-03 // WORKSTATION</span>
+              <span class="status-badge status-badge--ready">Pre-Production</span>
+            </div>
+            <h3>Machined Precision Bit &amp; Driver System</h3>
+            <p>
+              Weighted knurled aluminum driver with low-friction bearing cap, magnetic S2 steel bit block, and zero-play collet designed for daily electronics and rig builds.
+            </p>
+            <div class="spec-list">
+              <div>
+                <span class="spec-item-label">Body</span>
+                <span class="spec-item-value">CNC Billet Aluminum</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Bits</span>
+                <span class="spec-item-value">Hardened S2 Tool Steel</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Dock</span>
+                <span class="spec-item-value">Weighted Magnetic Tray</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Availability</span>
+                <span class="spec-item-value">Reserve via Store</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <a href="/store/" data-umbryl-nav="store" data-umbryl-hash="#catalog" class="btn btn-primary btn-sm">Reserve in Store</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Dossier</button>
+            </div>
+          </article>
+
+          <article
+            class="program-card"
+            data-category="bench"
+            data-dossier-card
+            data-dossier-code="LAB-04 // ENCLOSURE"
+            data-dossier-title="Desktop Telemetry &amp; Control Dock"
+            data-dossier-summary="Bead-blasted unibody aluminum desk controller housing magnetic hall-effect rotary encoders, programmable hardware macros, and clean rear USB-C pass-through configured offline via UMBRYL Link."
+            data-dossier-specs="Housing:Unibody Machined Shell|Encoders:Contactless Hall-Effect|Interface:USB-C + WebHID Config|Companion:UMBRYL Link (Studio)|Footprint:140mm x 68mm Weighted|Stage:Ergonomic Prototyping"
+            data-dossier-milestones="Industrial Form &amp; Wrist Angle CAD:Done|Hall-Effect Detent Feel Testing:Active|PCB &amp; Firmware Integration (Studio):Next|Small-Batch Pilot Run:Next"
+            data-reveal
+          >
+            <div class="program-top">
+              <span class="program-id">LAB-04 // ENCLOSURE</span>
+              <span class="status-badge">Concept &amp; CAD</span>
+            </div>
+            <h3>Desktop Telemetry &amp; Control Dock</h3>
+            <p>
+              Bead-blasted aluminum desk enclosure housing programmable tactile rotary encoders, USB-C hub pass-through, and clean cable routing for creator and dev setups.
+            </p>
+            <div class="spec-list">
+              <div>
+                <span class="spec-item-label">Housing</span>
+                <span class="spec-item-value">Unibody Machined Shell</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Controls</span>
+                <span class="spec-item-value">Hall-Effect Encoders</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Firmware</span>
+                <span class="spec-item-value">Built by Umbryl Studio</span>
+              </div>
+              <div>
+                <span class="spec-item-label">Stage</span>
+                <span class="spec-item-value">Enclosure Ergonomics</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Inspect Dossier &amp; Milestones</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="eyebrow">HOW LABS SHIPS</div>
+            <h2 class="section-title">From raw billet to production run.</h2>
+          </div>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">PHASE 01</div>
+            <h3>CAD &amp; Tolerance</h3>
+            <p>Every part starts as a parametric assembly engineered for easy disassembly, standard fasteners, and tight clearance budgets.</p>
+          </article>
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">PHASE 02</div>
+            <h3>In-House Prototyping</h3>
+            <p>Rapid physical iterations verify ergonomics, thermal behavior, and fit before committing to hard tooling or small-batch CNC runs.</p>
+          </article>
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">PHASE 03</div>
+            <h3>Field Abuse</h3>
+            <p>Units go straight onto real shop benches and outdoor rigs to surface weak points that sterile lab tests miss.</p>
+          </article>
+          <article class="editorial-card" data-reveal>
+            <div class="editorial-index">PHASE 04</div>
+            <h3>Store Release</h3>
+            <p>Validated hardware moves into numbered production runs available directly through store.umbryl.com.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot-program" class="section section-bordered">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <div>
+            <div class="eyebrow">FIELD TESTER NETWORK</div>
+            <h2 class="section-title">Want to test Labs hardware early?</h2>
+            <p class="section-lead">
+              We partner with builders, robotics teams, and power users who will actually beat on pre-production hardware and send candid feedback.
+            </p>
+          </div>
+
+          <form class="access-form" data-access-form="UMBRYL Labs Pilot Testing" novalidate>
+            <div class="form-row">
+              <label for="labs-email" class="sr-only">Email address</label>
+              <input id="labs-email" class="input-field" type="email" name="email" placeholder="builder@domain.com" autocomplete="email" required />
+              <button id="labs-submit-btn" type="submit" class="btn btn-primary">Apply for Pilots</button>
+            </div>
+            <div class="form-feedback" data-form-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" data-umbryl-nav="home" class="brand-lockup" aria-label="UMBRYL home">
+            <img src="/umbryl-symbol.png" alt="UMBRYL mark" class="brand-mark" width="26" height="26" />
+            <span class="brand-text-group">
+              <span class="brand-wordmark">UMBRYL</span>
+              <span class="brand-division">LABS</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Physical products, hardware prototypes, and field-tested mechanical systems.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">UMBRYL Ecosystem</h3>
+          <ul class="footer-links">
+            <li><a href="/" data-umbryl-nav="home">UMBRYL Core (umbryl.com)</a></li>
+            <li><a href="/labs/" data-umbryl-nav="labs">UMBRYL Labs (labs.umbryl.com)</a></li>
+            <li><a href="/studio/" data-umbryl-nav="studio">UMBRYL Studio (studio.umbryl.com)</a></li>
+            <li><a href="/store/" data-umbryl-nav="store">UMBRYL Store (store.umbryl.com)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Labs</h3>
+          <ul class="footer-links">
+            <li><a href="#programs">Active Programs</a></li>
+            <li><a href="#pilot-program">Field Pilot Program</a></li>
+            <li><a href="/store/" data-umbryl-nav="store">Hardware Storefront</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@umbryl.com?subject=UMBRYL%20Labs%20Inquiry">hello@umbryl.com</a></li>
+            <li><a href="mailto:hello@umbryl.com?subject=Hardware%20Fabrication%20Inquiry">Fabrication &amp; Specs</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year></span> UMBRYL LABS. All rights reserved.</span>
+        <span>LABS.UMBRYL.COM · HARDWARE R&amp;D</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Engineering Dossier Drawer -->
+  <div id="dossier-backdrop" class="overlay-backdrop"></div>
+  <aside id="dossier-drawer" class="cart-drawer" aria-label="Hardware program dossier" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="dossier-code" class="program-id"></div>
+        <h2 id="dossier-title" class="drawer-title" style="margin-top:0.2rem;"></h2>
+      </div>
+      <button type="button" class="icon-close-btn" data-close-dossier aria-label="Close dossier">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p id="dossier-summary" style="margin:0 0 1.25rem;font-size:0.93rem;line-height:1.62;color:var(--text-secondary);"></p>
+      <div class="variant-label">Engineering Specifications</div>
+      <div id="dossier-specs" class="spec-list" style="margin-top:0;padding-top:0.65rem;"></div>
+      <div class="variant-label" style="margin-top:0.5rem;">Development Milestones</div>
+      <div id="dossier-milestones" class="milestone-list"></div>
+    </div>
+    <div class="drawer-footer">
+      <div class="variant-label" style="margin-bottom:0;">Follow This Program</div>
+      <form id="dossier-form" style="display:flex;flex-direction:column;gap:0.65rem;" novalidate>
+        <label for="dossier-email" class="sr-only">Email for build updates</label>
+        <input id="dossier-email" type="email" class="input-field" placeholder="you@domain.com" required />
+        <button type="submit" class="btn btn-primary btn-full btn-sm">Request Spec &amp; Build Updates</button>
+        <div id="dossier-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </aside>
+
+  <script src="/scripts/umbryl.js" defer></script>
+</body>
+</html>
