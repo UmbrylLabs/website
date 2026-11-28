@@ -37,7 +37,7 @@
 
       <div class="nav-actions">
         <button id="store-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -51,7 +51,7 @@
             <line x1="3" y1="6" x2="21" y2="6" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
-          <span>Bag</span>
+          <span class="nav-cart-label">Bag</span>
           <span class="cart-count-badge" data-cart-count>0</span>
         </button>
 
@@ -86,7 +86,7 @@
   </header>
 
   <main>
-    <!-- Compact Featured-Drop Banner so the catalog sits immediately above the fold -->
+    <!-- Compact Featured-Drop Banner with Risk-Reversal Trust Strip -->
     <section class="hero-store-compact">
       <div class="container">
         <div class="store-banner">
@@ -94,7 +94,7 @@
             <div class="eyebrow" style="margin-bottom:0.75rem;">UMBRYL // STORE · DROP 01 FIRST RUN</div>
             <h1 class="store-banner-title">Precision gear, direct from the workshop.</h1>
             <p class="store-banner-sub">
-              Machined bench tools, UMBRYL Labs hardware components, 480gsm shop apparel, and Studio editions. Reserve your allocation with zero upfront charge.
+              Machined bench tools, UMBRYL Labs hardware components, 480gsm shop apparel, and Studio editions. Reserve your allocation ahead of open checkout.
             </p>
             <div class="hero-actions">
               <a href="#catalog" id="store-browse-btn" class="btn btn-primary btn-sm">Shop Drop 01</a>
@@ -102,10 +102,15 @@
                 <span>Reserve Bag (<span data-cart-count>0</span>)</span>
               </button>
             </div>
+            <div class="trust-strip">
+              <span class="trust-item"><span class="trust-dot"></span>$0 charged today</span>
+              <span class="trust-item"><span class="trust-dot"></span>Numbered Batch 001</span>
+              <span class="trust-item"><span class="trust-dot"></span>Cancel anytime</span>
+            </div>
           </div>
 
           <figure class="store-banner-media" style="margin:0;">
-            <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision driver kit, machined titanium enclosure, and folded matte black fabric" width="1376" height="768" />
+            <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision driver kit, machined titanium enclosure, and folded matte black fabric" width="1376" height="768" fetchpriority="high" />
           </figure>
         </div>
       </div>
@@ -132,6 +137,11 @@
           </div>
         </div>
 
+        <div class="catalog-status-bar">
+          <span data-result-count>Showing 6 of 6</span>
+          <button type="button" class="catalog-reset-btn" data-reset-filters data-auto-hide hidden>Reset Filters</button>
+        </div>
+
         <div class="cards-grid-3">
           <article
             class="product-card"
@@ -139,22 +149,26 @@
             data-category="tools"
             data-category-label="Tools"
             data-sku="UMB-TL-01"
+            data-batch="Batch 001 · 150 Kits"
             data-name="Machined Precision Driver Kit"
             data-price="95"
             data-variant-label="Bit Pack"
             data-variants="Precision 12-Bit, Torx + Hex 24-Bit"
             data-summary="CNC-machined 6061-T6 knurled aluminum driver with ceramic swivel cap, magnetic S2 steel dock, and zero-wobble hex collet."
-            data-specs="Body:CNC 6061-T6 Aluminum|Bits:Hardened S2 Tool Steel|Finish:Matte Black Type III|Origin:UMBRYL Labs"
+            data-specs="Body:CNC 6061-T6 Aluminum|Bits:Hardened S2 Tool Steel|Finish:Matte Black Type III|Run Size:150 Numbered Kits"
             data-search="machined precision driver kit screwdriver tools s2 steel aluminum bench"
           >
-            <div class="product-visual">
+            <div class="product-visual" data-quick-view role="button" tabindex="0" aria-label="Inspect Machined Precision Driver Kit specs">
               <img src="/assets/store-gear.jpg" alt="Machined Precision Driver Kit" />
               <span class="product-sku-overlay">UMB-TL-01</span>
               <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Tools // Labs Hardware</div>
-              <h2 class="product-name">Machined Precision Driver Kit</h2>
+              <div class="product-meta-row">
+                <span class="product-category">Tools</span>
+                <span class="product-batch">Batch 001 · 150 Kits</span>
+              </div>
+              <h2 class="product-name" data-quick-view>Machined Precision Driver Kit</h2>
               <p class="product-summary">
                 Knurled billet aluminum driver with ceramic bearing cap and weighted magnetic S2 steel bit dock.
               </p>
@@ -174,22 +188,26 @@
             data-category="components"
             data-category-label="Components"
             data-sku="UMB-LB-02"
+            data-batch="Batch 001 · 80 Sets"
             data-name="Modular Carbon Rail Starter Kit"
             data-price="165"
             data-variant-label="Rod Length"
             data-variants="300mm Standard, 450mm Extended"
             data-summary="Dual 15mm matte carbon rods paired with CNC aluminum rail blocks, quick-lock thumbscrews, and 1/4-20 + M4 mounting plates."
-            data-specs="Rods:15mm 3K Matte Carbon|Clamps:6061-T6 Anodized|Threads:1/4-20 &amp; M4 Grid|Program:LAB-01"
+            data-specs="Rods:15mm 3K Matte Carbon|Clamps:6061-T6 Anodized|Threads:1/4-20 &amp; M4 Grid|Run Size:80 Numbered Sets"
             data-search="modular carbon rail starter kit field rig clamps mounting components labs"
           >
-            <div class="product-visual">
+            <div class="product-visual" data-quick-view role="button" tabindex="0" aria-label="Inspect Modular Carbon Rail Starter Kit specs">
               <img src="/assets/labs-hardware.jpg" alt="Modular Carbon Rail Starter Kit" />
               <span class="product-sku-overlay">UMB-LB-02</span>
               <span class="status-badge status-badge--active product-status-overlay">Pre-Order</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Components // Field Rigs</div>
-              <h2 class="product-name">Modular Carbon Rail Starter Kit</h2>
+              <div class="product-meta-row">
+                <span class="product-category">Components</span>
+                <span class="product-batch">Batch 001 · 80 Sets</span>
+              </div>
+              <h2 class="product-name" data-quick-view>Modular Carbon Rail Starter Kit</h2>
               <p class="product-summary">
                 15mm carbon rod chassis with knurled CNC clamps and multi-thread accessory plates for sensors and rigs.
               </p>
@@ -209,22 +227,26 @@
             data-category="components"
             data-category-label="Components"
             data-sku="UMB-LB-04"
+            data-batch="Batch 001 · 120 Units"
             data-name="Billet Field Enclosure Case"
             data-price="78"
             data-variant-label="Finish"
             data-variants="Matte Obsidian, Brushed Titanium"
             data-summary="Bead-blasted CNC aluminum protective enclosure with chamfered bevels, recessed stainless Torx fasteners, and perimeter silicone weather seal."
-            data-specs="Shell:Bead-Blasted Billet|Seal:IP54 Silicone Gasket|Hardware:Torx T8 Stainless|Weight:185g"
+            data-specs="Shell:Bead-Blasted Billet|Seal:IP54 Silicone Gasket|Hardware:Torx T8 Stainless|Run Size:120 Units"
             data-search="billet field enclosure case titanium aluminum electronics shell components"
           >
-            <div class="product-visual">
+            <div class="product-visual" data-quick-view role="button" tabindex="0" aria-label="Inspect Billet Field Enclosure Case specs">
               <img src="/assets/store-enclosure.jpg" alt="Billet Field Enclosure Case" />
               <span class="product-sku-overlay">UMB-LB-04</span>
               <span class="status-badge status-badge--active product-status-overlay">Pre-Order</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Components // Enclosures</div>
-              <h2 class="product-name">Billet Field Enclosure Case</h2>
+              <div class="product-meta-row">
+                <span class="product-category">Enclosures</span>
+                <span class="product-batch">Batch 001 · 120 Units</span>
+              </div>
+              <h2 class="product-name" data-quick-view>Billet Field Enclosure Case</h2>
               <p class="product-summary">
                 Machined aluminum electronics enclosure with chamfered bevels, Torx hardware, and replaceable weather seal.
               </p>
@@ -244,6 +266,7 @@
             data-category="apparel"
             data-category-label="Apparel"
             data-sku="UMB-AP-01"
+            data-batch="Batch 001 · 200 Pieces"
             data-name="Heavyweight Obsidian Shop Hoodie"
             data-price="88"
             data-variant-label="Select Size"
@@ -253,14 +276,17 @@
             data-search="heavyweight obsidian shop hoodie apparel black sweatshirt clothing size"
             data-reveal
           >
-            <div class="product-visual">
-              <img src="/assets/store-hoodie.jpg" alt="Heavyweight Obsidian Shop Hoodie" loading="lazy" />
+            <div class="product-visual" data-quick-view role="button" tabindex="0" aria-label="Inspect Heavyweight Obsidian Shop Hoodie specs">
+              <img src="/assets/store-hoodie.jpg" alt="Heavyweight Obsidian Shop Hoodie" />
               <span class="product-sku-overlay">UMB-AP-01</span>
               <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Apparel // Shop Uniform</div>
-              <h2 class="product-name">Heavyweight Obsidian Shop Hoodie</h2>
+              <div class="product-meta-row">
+                <span class="product-category">Apparel</span>
+                <span class="product-batch">Batch 001 · 200 Pcs</span>
+              </div>
+              <h2 class="product-name" data-quick-view>Heavyweight Obsidian Shop Hoodie</h2>
               <p class="product-summary">
                 480gsm structured matte fleece pullover with reinforced cuffs, raglan shoulders, and concealed zip pocket.
               </p>
@@ -280,23 +306,27 @@
             data-category="tools"
             data-category-label="Tools"
             data-sku="UMB-TL-03"
+            data-batch="Batch 001 · 250 Mats"
             data-name="Anti-Static Obsidian Bench Mat"
             data-price="48"
             data-variant-label="Size"
             data-variants="900x400mm Full Desk, 600x350mm Bench"
             data-summary="Vulcanized matte ESD work mat engineered for soldering, hardware assembly, and clean mouse tracking with molded top-edge magnetic parts trays."
-            data-specs="Surface:Matte Anti-Glare ESD|Trays:10 Recessed Parts Compartments|Heat Rating:Up to 260°C|Thickness:4mm High-Density"
+            data-specs="Surface:Matte Anti-Glare ESD|Trays:10 Recessed Compartments|Heat Rating:Up to 260°C|Thickness:4mm High-Density"
             data-search="anti-static obsidian bench mat desk pad workstation tools soldering esd"
             data-reveal
           >
-            <div class="product-visual">
-              <img src="/assets/store-benchmat.jpg" alt="Anti-Static Obsidian Bench Mat" loading="lazy" />
+            <div class="product-visual" data-quick-view role="button" tabindex="0" aria-label="Inspect Anti-Static Obsidian Bench Mat specs">
+              <img src="/assets/store-benchmat.jpg" alt="Anti-Static Obsidian Bench Mat" />
               <span class="product-sku-overlay">UMB-TL-03</span>
               <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Tools // Bench Surface</div>
-              <h2 class="product-name">Anti-Static Obsidian Bench Mat</h2>
+              <div class="product-meta-row">
+                <span class="product-category">Bench Surface</span>
+                <span class="product-batch">Batch 001 · 250 Mats</span>
+              </div>
+              <h2 class="product-name" data-quick-view>Anti-Static Obsidian Bench Mat</h2>
               <p class="product-summary">
                 Heat-resistant matte ESD assembly surface with molded screw trays for electronics and rig builds.
               </p>
@@ -316,6 +346,7 @@
             data-category="studio"
             data-category-label="Studio Edition"
             data-sku="UMB-ST-01"
+            data-batch="Founding Run · 500 Passes"
             data-name="Studio Founding Supporter Pass"
             data-price="35"
             data-variant-label="Edition"
@@ -325,14 +356,17 @@
             data-search="studio founding supporter pass game project umbra digital edition titanium keycard software"
             data-reveal
           >
-            <div class="product-visual">
-              <img src="/assets/store-studio-pass.jpg" alt="Studio Founding Supporter Pass milled titanium keycard" loading="lazy" />
+            <div class="product-visual" data-quick-view role="button" tabindex="0" aria-label="Inspect Studio Founding Supporter Pass specs">
+              <img src="/assets/store-studio-pass.jpg" alt="Studio Founding Supporter Pass milled titanium keycard" />
               <span class="product-sku-overlay">UMB-ST-01</span>
               <span class="status-badge status-badge--active product-status-overlay">Limited</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Studio // Collector Edition</div>
-              <h2 class="product-name">Studio Founding Supporter Pass</h2>
+              <div class="product-meta-row">
+                <span class="product-category">Collector Edition</span>
+                <span class="product-batch">Founding · 500 Passes</span>
+              </div>
+              <h2 class="product-name" data-quick-view>Studio Founding Supporter Pass</h2>
               <p class="product-summary">
                 Priority access to Studio game playtests, soundtrack stems, and founding credits — optional milled titanium token.
               </p>
@@ -347,7 +381,8 @@
           </article>
 
           <div class="empty-catalog" data-empty-state hidden>
-            <p style="margin:0;">No items match your current filter or search term. Try clearing the search box or switching categories.</p>
+            <p style="margin:0 0 1rem;">No items match your current filter or search term.</p>
+            <button type="button" class="btn btn-secondary btn-sm" data-reset-filters>Reset Catalog Filters</button>
           </div>
         </div>
       </div>
@@ -427,6 +462,12 @@
     </div>
   </footer>
 
+  <!-- Mobile Thumb-Zone Sticky Reserve Bar -->
+  <button id="mobile-bag-bar" type="button" class="mobile-bag-bar" data-open-cart aria-label="Open reserve bag">
+    <span>View Reserve Bag</span>
+    <span id="mobile-bag-summary" class="mono">0 items · $0</span>
+  </button>
+
   <!-- Backdrop -->
   <div id="overlay-backdrop" class="overlay-backdrop"></div>
 
@@ -443,7 +484,7 @@
         <strong id="cart-subtotal">$0</strong>
       </div>
       <p class="drawer-note">
-        First-run reservations hold your spot in line with zero upfront charge. We will email a direct checkout link when your batch ships.
+        $0 charged today. Reservations lock in your Batch 001 allocation — we will email a direct checkout link when your run ships.
       </p>
       <button id="cart-reserve-btn" type="button" class="btn btn-primary btn-full">Email Reservation</button>
       <button id="cart-copy-btn" type="button" class="btn btn-secondary btn-full">Copy Summary</button>
@@ -466,7 +507,11 @@
         <span id="modal-variant-label" class="variant-label">Select Option</span>
         <div id="modal-variant-group" class="variant-group"></div>
       </div>
-      <div id="modal-product-specs" class="spec-list" style="margin-bottom:1.5rem;"></div>
+      <div id="modal-product-specs" class="spec-list" style="margin-bottom:1.25rem;"></div>
+      <div class="trust-strip" style="margin:0 0 1.25rem;">
+        <span class="trust-item"><span class="trust-dot"></span>$0 due today</span>
+        <span class="trust-item"><span class="trust-dot"></span>Cancel anytime</span>
+      </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
         <span id="modal-product-price" class="product-price" style="font-size:1.25rem;"></span>
         <button id="modal-add-btn" type="button" class="btn btn-primary">Add to Reserve Bag</button>

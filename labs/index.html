@@ -37,7 +37,7 @@
 
       <div class="nav-actions">
         <button id="labs-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -87,7 +87,7 @@
           </p>
           <div class="hero-actions">
             <a href="#programs" id="labs-view-programs" class="btn btn-primary">Active Programs</a>
-            <a href="/store/" data-umbryl-nav="store" id="labs-shop-link" class="btn btn-secondary">Shop Ready Hardware</a>
+            <a href="/store/" data-umbryl-nav="store" id="labs-shop-link" class="btn btn-secondary">Shop Ready Hardware &rarr;</a>
           </div>
         </div>
 
@@ -96,7 +96,7 @@
             <span>BENCH FEED // 01</span>
             <span class="hud-pill">REV B · ACTIVE PROTOTYPING</span>
           </div>
-          <img src="/assets/labs-hardware.jpg" alt="Precision CNC aluminum and carbon fiber hardware rig prototype on a dark studio workbench" width="1376" height="768" />
+          <img src="/assets/labs-hardware.jpg" alt="Precision CNC aluminum and carbon fiber hardware rig prototype on a dark studio workbench" width="1376" height="768" fetchpriority="high" />
           <figcaption class="hero-media-caption">
             <span><strong>DIVISION 01 // HARDWARE R&amp;D</strong></span>
             <span>CAD · CNC · FIELD VALIDATION</span>
@@ -118,10 +118,13 @@
         <div class="spec-label">Fabrication</div>
         <div class="spec-value">CNC + Rapid Prototyping</div>
       </div>
-      <div class="spec-cell">
-        <div class="spec-label">Release Channel</div>
+      <a href="/store/" data-umbryl-nav="store" class="spec-cell">
+        <div class="spec-cell-top">
+          <span class="spec-label">Release Channel</span>
+          <span class="spec-arrow" aria-hidden="true">&rarr;</span>
+        </div>
         <div class="spec-value">store.umbryl.com</div>
-      </div>
+      </a>
     </section>
 
     <section id="programs" class="section" data-filter-root>
@@ -131,18 +134,23 @@
             <div class="eyebrow">IN DEVELOPMENT</div>
             <h2 class="section-title">Active hardware programs.</h2>
             <p class="section-lead">
-              Inspect any program dossier to review tolerances, fabrication milestones, and field-test readiness before limited runs launch in the Store.
+              Inspect any program dossier to review tolerances, engineering readiness, and fabrication milestones before limited runs launch in the Store.
             </p>
           </div>
         </div>
 
         <div class="filter-toolbar" data-reveal>
           <div class="filter-tabs" role="group" aria-label="Filter hardware programs">
-            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Programs</button>
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Programs (4)</button>
             <button type="button" class="filter-tab" data-filter="rigs" aria-pressed="false">Field Rigs</button>
             <button type="button" class="filter-tab" data-filter="robotics" aria-pressed="false">Robotics</button>
             <button type="button" class="filter-tab" data-filter="bench" aria-pressed="false">Shop &amp; Desk</button>
           </div>
+        </div>
+
+        <div class="catalog-status-bar">
+          <span data-result-count>Showing 4 of 4</span>
+          <button type="button" class="catalog-reset-btn" data-reset-filters data-auto-hide hidden>Show All</button>
         </div>
 
         <div class="cards-grid-2">
@@ -152,6 +160,8 @@
             data-dossier-card
             data-dossier-code="LAB-01 // MODULAR RIG"
             data-dossier-title="Modular Rail &amp; Mounting Chassis"
+            data-dossier-stage="Stage 3 of 4 · Field Validation"
+            data-dossier-progress="75"
             data-dossier-summary="Carbon-tube and anodized 6061-T6 aluminum rail architecture engineered for camera sensors, field telemetry boxes, and quick-change shop test fixtures with zero-play knurled locking collars."
             data-dossier-specs="Rod Standard:15mm 3K Matte Carbon|Machining:CNC 6061-T6 Aluminum|Surface:Type III Hard Black Anodize|Fasteners:M4 &amp; 1/4-20 Stainless|Tolerance:±0.05mm Clamp Bore|Channel:Store Pre-Order"
             data-dossier-milestones="Parametric CAD &amp; Clamp Geometry:Done|First CNC Anodized Batch:Done|Outdoor Vibration &amp; Thermal Field Test:Active|Numbered Store Production Run:Next"
@@ -161,10 +171,19 @@
               <span class="program-id">LAB-01 // MODULAR RIG</span>
               <span class="status-badge status-badge--active">Field Test</span>
             </div>
-            <h3>Modular Rail &amp; Mounting Chassis</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Modular Rail &amp; Mounting Chassis</h3>
             <p>
               Carbon-tube and anodized 6061-T6 aluminum rail architecture built for camera sensors, field electronics, and custom test fixtures with tool-free locking collars.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 3/4 · Field Validation</span>
+                <span class="readiness-pct">75%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill" style="width:75%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Structure</span>
@@ -192,6 +211,8 @@
             data-dossier-card
             data-dossier-code="LAB-02 // ROBOTICS PLATFORM"
             data-dossier-title="Compact Autonomous Rover Frame"
+            data-dossier-stage="Stage 2 of 4 · Prototype Rev B"
+            data-dossier-progress="55"
             data-dossier-summary="Serviceable, low-center-of-gravity rover chassis engineered for outdoor autonomy testing, tool-free battery swaps, and clean shielded internal harness routing paired with UMBRYL Studio telemetry."
             data-dossier-specs="Deck Plates:3mm Carbon + Aluminum Rails|Power Bay:Quick-Release LiFePO4 Cartridge|Telemetry:Studio Link Console Ready|Ingress Seal:Gasketed Electronics Bay|Serviceability:Single Hex Key Teardown|Stage:Rev B Validation"
             data-dossier-milestones="Chassis Weight &amp; CG Modeling:Done|Rev A Bench Drive Train:Done|Rev B Outdoor Dust &amp; Load Testing:Active|Pilot Kit Allocation:Next"
@@ -201,10 +222,19 @@
               <span class="program-id">LAB-02 // ROBOTICS PLATFORM</span>
               <span class="status-badge status-badge--active">Prototype Rev B</span>
             </div>
-            <h3>Compact Autonomous Rover Frame</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Compact Autonomous Rover Frame</h3>
             <p>
               Serviceable, low-center-of-gravity rover chassis engineered for outdoor telemetry testing, quick battery swaps, and clean internal wire routing with Studio companion software.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 2/4 · Prototype Rev B</span>
+                <span class="readiness-pct">55%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill" style="width:55%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Architecture</span>
@@ -232,6 +262,8 @@
             data-dossier-card
             data-dossier-code="LAB-03 // WORKSTATION"
             data-dossier-title="Machined Precision Bit &amp; Driver System"
+            data-dossier-stage="Stage 4 of 4 · Ready for First-Run"
+            data-dossier-progress="92"
             data-dossier-summary="Weighted diamond-knurled billet aluminum driver featuring a ceramic low-friction bearing cap, magnetic 12-bit S2 tool steel dock, and zero-wobble hex collet built for daily electronics teardowns."
             data-dossier-specs="Body:CNC Billet 6061-T6|Bearing:Sealed Ceramic Swivel|Bits:12x Hardened S2 Tool Steel|Dock:Weighted Neodymium Tray|Weight:142g Balanced Grip|Status:Open for Store Reserve"
             data-dossier-milestones="Knurl Ergonomics &amp; Balance Study:Done|Ceramic Bearing Endurance Test:Done|Final Packaging &amp; QA Sign-off:Done|First-Run Store Reservation:Active"
@@ -241,10 +273,19 @@
               <span class="program-id">LAB-03 // WORKSTATION</span>
               <span class="status-badge status-badge--ready">Pre-Production</span>
             </div>
-            <h3>Machined Precision Bit &amp; Driver System</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Machined Precision Bit &amp; Driver System</h3>
             <p>
               Weighted knurled aluminum driver with low-friction bearing cap, magnetic S2 steel bit block, and zero-play collet designed for daily electronics and rig builds.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 4/4 · First-Run Ready</span>
+                <span class="readiness-pct">92%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill readiness-fill--ready" style="width:92%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Body</span>
@@ -264,7 +305,7 @@
               </div>
             </div>
             <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-              <a href="/store/" data-umbryl-nav="store" data-umbryl-hash="#catalog" class="btn btn-primary btn-sm">Reserve in Store</a>
+              <a href="/store/" data-umbryl-nav="store" data-umbryl-hash="#catalog" class="btn btn-primary btn-sm">Reserve in Store &rarr;</a>
               <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Dossier</button>
             </div>
           </article>
@@ -275,6 +316,8 @@
             data-dossier-card
             data-dossier-code="LAB-04 // ENCLOSURE"
             data-dossier-title="Desktop Telemetry &amp; Control Dock"
+            data-dossier-stage="Stage 1 of 4 · Enclosure Ergonomics"
+            data-dossier-progress="30"
             data-dossier-summary="Bead-blasted unibody aluminum desk controller housing magnetic hall-effect rotary encoders, programmable hardware macros, and clean rear USB-C pass-through configured offline via UMBRYL Link."
             data-dossier-specs="Housing:Unibody Machined Shell|Encoders:Contactless Hall-Effect|Interface:USB-C + WebHID Config|Companion:UMBRYL Link (Studio)|Footprint:140mm x 68mm Weighted|Stage:Ergonomic Prototyping"
             data-dossier-milestones="Industrial Form &amp; Wrist Angle CAD:Done|Hall-Effect Detent Feel Testing:Active|PCB &amp; Firmware Integration (Studio):Next|Small-Batch Pilot Run:Next"
@@ -284,10 +327,19 @@
               <span class="program-id">LAB-04 // ENCLOSURE</span>
               <span class="status-badge">Concept &amp; CAD</span>
             </div>
-            <h3>Desktop Telemetry &amp; Control Dock</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Desktop Telemetry &amp; Control Dock</h3>
             <p>
               Bead-blasted aluminum desk enclosure housing programmable tactile rotary encoders, USB-C hub pass-through, and clean cable routing for creator and dev setups.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 1/4 · CAD &amp; Ergonomics</span>
+                <span class="readiness-pct">30%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill" style="width:30%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Housing</span>
@@ -355,6 +407,10 @@
             <p class="section-lead">
               We partner with builders, robotics teams, and power users who will actually beat on pre-production hardware and send candid feedback.
             </p>
+            <div class="trust-strip">
+              <span class="trust-item"><span class="trust-dot"></span>Pre-production hardware access</span>
+              <span class="trust-item"><span class="trust-dot"></span>Direct engineer feedback channel</span>
+            </div>
           </div>
 
           <form class="access-form" data-access-form="UMBRYL Labs Pilot Testing" novalidate>
@@ -432,7 +488,16 @@
       <button type="button" class="icon-close-btn" data-close-dossier aria-label="Close dossier">&times;</button>
     </div>
     <div class="drawer-body">
-      <p id="dossier-summary" style="margin:0 0 1.25rem;font-size:0.93rem;line-height:1.62;color:var(--text-secondary);"></p>
+      <p id="dossier-summary" style="margin:0 0 1.2rem;font-size:0.93rem;line-height:1.62;color:var(--text-secondary);"></p>
+      <div class="readiness-meter" style="margin-bottom:1.35rem;">
+        <div class="readiness-header">
+          <span id="dossier-stage">Engineering Readiness</span>
+          <span id="dossier-pct" class="readiness-pct">75%</span>
+        </div>
+        <div class="readiness-track" aria-hidden="true">
+          <div id="dossier-bar" class="readiness-fill" style="width:75%;"></div>
+        </div>
+      </div>
       <div class="variant-label">Engineering Specifications</div>
       <div id="dossier-specs" class="spec-list" style="margin-top:0;padding-top:0.65rem;"></div>
       <div class="variant-label" style="margin-top:0.5rem;">Development Milestones</div>

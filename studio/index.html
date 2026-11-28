@@ -37,7 +37,7 @@
 
       <div class="nav-actions">
         <button id="studio-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -81,7 +81,7 @@
       <div class="container">
         <div class="cinema-frame">
           <div class="cinema-media">
-            <img src="/assets/studio-engine.jpg" alt="Atmospheric dark brutalist architecture beneath a solar eclipse in a real-time 3D environment" width="1376" height="768" />
+            <img src="/assets/studio-engine.jpg" alt="Atmospheric dark brutalist architecture beneath a solar eclipse in a real-time 3D environment" width="1376" height="768" fetchpriority="high" />
             <div class="cinema-scrim" aria-hidden="true"></div>
             <div class="cinema-content">
               <div class="eyebrow">UMBRYL // STUDIO · STUDIO.UMBRYL.COM</div>
@@ -129,18 +129,23 @@
             <div class="eyebrow">ACTIVE SLATE</div>
             <h2 class="section-title">Games, platforms, and studio software.</h2>
             <p class="section-lead">
-              Open any project dossier below to inspect target platforms, active engineering milestones, and playtest availability.
+              Open any project dossier below to inspect target platforms, build progress, active milestones, and playtest availability.
             </p>
           </div>
         </div>
 
         <div class="filter-toolbar" data-reveal>
           <div class="filter-tabs" role="group" aria-label="Filter studio projects">
-            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Work</button>
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Work (4)</button>
             <button type="button" class="filter-tab" data-filter="games" aria-pressed="false">Games</button>
             <button type="button" class="filter-tab" data-filter="platforms" aria-pressed="false">Web &amp; 3D Tools</button>
             <button type="button" class="filter-tab" data-filter="systems" aria-pressed="false">Hardware Software</button>
           </div>
+        </div>
+
+        <div class="catalog-status-bar">
+          <span data-result-count>Showing 4 of 4</span>
+          <button type="button" class="catalog-reset-btn" data-reset-filters data-auto-hide hidden>Show All</button>
         </div>
 
         <div class="cards-grid-2">
@@ -150,6 +155,8 @@
             data-dossier-card
             data-dossier-code="STU-01 // ORIGINAL GAME"
             data-dossier-title="Project Umbra"
+            data-dossier-stage="Stage 3 of 4 · Playable Vertical Slice"
+            data-dossier-progress="70"
             data-dossier-summary="An atmospheric, systems-driven sci-fi exploration title centered on brutalist monolithic architecture, tactile field-equipment maintenance, dynamic eclipse lighting, and zero-HUD immersion."
             data-dossier-specs="Genre:Tactical Sci-Fi Exploration|Targets:PC &amp; Steam Deck|Rendering:Physically Based + Volumetric Fog|Input:Keyboard/Mouse + Full Controller|Audio:Procedural Spatial Reverb|Access:Closed Playtest Queue"
             data-dossier-milestones="Core Movement &amp; Tool Physics:Done|Eclipse Lighting &amp; Atmosphere Pass:Done|Playable Vertical Slice Sector:Active|Closed Founding Supporter Playtest:Next"
@@ -159,10 +166,19 @@
               <span class="program-id">STU-01 // ORIGINAL GAME</span>
               <span class="status-badge status-badge--active">Vertical Slice</span>
             </div>
-            <h3>Project Umbra</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Project Umbra</h3>
             <p>
               An atmospheric, systems-driven sci-fi exploration title built around brutalist industrial architecture, tactile equipment management, and stark lighting contrast.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 3/4 · Vertical Slice</span>
+                <span class="readiness-pct">70%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill" style="width:70%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Genre</span>
@@ -190,6 +206,8 @@
             data-dossier-card
             data-dossier-code="STU-02 // REAL-TIME 3D WEB"
             data-dossier-title="Interactive 3D Space &amp; Layout Engine"
+            data-dossier-stage="Stage 4 of 4 · Active Production"
+            data-dossier-progress="95"
             data-dossier-summary="Browser-native WebGL layout and spatial visualization platform supporting smooth touch and desktop controls, parametric real-world object scaling, and instant client spec/quote exports."
             data-dossier-specs="Runtime:WebGL · Zero-Install Browser|Devices:Desktop + Mobile Touch Parity|Deployment:Cloudflare Edge Network|Export:Instant BOM &amp; Spec Snapshots|Performance:60 FPS Mobile Budget|Availability:Client &amp; Partner Builds"
             data-dossier-milestones="Parametric Grid &amp; Collision Engine:Done|Smooth WebGL 3D Viewport Upgrade:Done|Mobile Touch Dock &amp; Gesture Parity:Done|Multi-Tenant Partner SDK:Active"
@@ -199,10 +217,19 @@
               <span class="program-id">STU-02 // REAL-TIME 3D WEB</span>
               <span class="status-badge status-badge--ready">Active Platform</span>
             </div>
-            <h3>Interactive 3D Space &amp; Layout Engine</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Interactive 3D Space &amp; Layout Engine</h3>
             <p>
               Browser-native WebGL layout and spatial visualization platform supporting smooth touch and desktop controls, parametric assets, and instant quote/spec exports.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 4/4 · Active Production</span>
+                <span class="readiness-pct">95%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill readiness-fill--ready" style="width:95%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Runtime</span>
@@ -230,6 +257,8 @@
             data-dossier-card
             data-dossier-code="STU-03 // COMPANION SUITE"
             data-dossier-title="UMBRYL Link &amp; Telemetry Console"
+            data-dossier-stage="Stage 3 of 4 · Device Profile Mapper"
+            data-dossier-progress="65"
             data-dossier-summary="Offline-first desktop and WebHID/WebSerial console built to configure UMBRYL Labs hardware, bind tactile rotary encoder profiles, inspect live voltage/thermal telemetry, and flash signed firmware with zero cloud login."
             data-dossier-specs="Transport:WebHID / WebSerial / USB-C|Account Required:None (100% Local-First)|Paired Gear:LAB-02 Rover &amp; LAB-04 Dock|Profiles:On-Device Flash Memory|Updates:Signed Firmware Packages|License:Included with Hardware"
             data-dossier-milestones="USB-C Serial Protocol Spec:Done|Browser WebHID Device Handshake:Done|Encoder Profile &amp; Macro Mapper:Active|Public Companion v1.0:Next"
@@ -239,10 +268,19 @@
               <span class="program-id">STU-03 // COMPANION SUITE</span>
               <span class="status-badge status-badge--active">In Development</span>
             </div>
-            <h3>UMBRYL Link &amp; Telemetry Console</h3>
+            <h3 class="card-title-trigger" data-open-dossier>UMBRYL Link &amp; Telemetry Console</h3>
             <p>
               Low-latency desktop and browser companion app for configuring UMBRYL Labs hardware, mapping encoder profiles, flashing firmware, and inspecting live sensor telemetry.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 3/4 · Profile Mapper</span>
+                <span class="readiness-pct">65%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill" style="width:65%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Transport</span>
@@ -270,6 +308,8 @@
             data-dossier-card
             data-dossier-code="STU-04 // MICRO-GAMES &amp; TOOLS"
             data-dossier-title="Browser Experiments &amp; Input Benchmarks"
+            data-dossier-stage="Stage 2 of 4 · Synth &amp; Input Sandbox"
+            data-dossier-progress="45"
             data-dossier-summary="Fast, zero-install interactive drops built to test procedural synth audio, mouse/controller polling latency, monochrome shader pipelines, and crisp single-screen arcade loops."
             data-dossier-specs="Format:Zero-Install Browser Drops|Stack:Canvas · WebGL · WebAudio|Bundle Target:Under 200KB Gzipped|Latency:Raw Pointer &amp; Gamepad API|Cadence:Rolling Releases|Cost:Free to Play"
             data-dossier-milestones="Input Latency Visualizer Prototype:Done|Procedural Synth Sound Engine:Active|First Public Micro-Game Drop:Next|Community Leaderboard API:Next"
@@ -279,10 +319,19 @@
               <span class="program-id">STU-04 // MICRO-GAMES &amp; TOOLS</span>
               <span class="status-badge">R&amp;D Sandbox</span>
             </div>
-            <h3>Browser Experiments &amp; Input Benchmarks</h3>
+            <h3 class="card-title-trigger" data-open-dossier>Browser Experiments &amp; Input Benchmarks</h3>
             <p>
               Fast, zero-install interactive prototypes exploring procedural audio, low-latency input timing, shader aesthetics, and tight arcade mechanics directly in the browser.
             </p>
+            <div class="readiness-meter">
+              <div class="readiness-header">
+                <span>Stage 2/4 · Engine Sandbox</span>
+                <span class="readiness-pct">45%</span>
+              </div>
+              <div class="readiness-track" aria-hidden="true">
+                <div class="readiness-fill" style="width:45%;"></div>
+              </div>
+            </div>
             <div class="spec-list">
               <div>
                 <span class="spec-item-label">Format</span>
@@ -328,23 +377,23 @@
             <tbody>
               <tr>
                 <td>Game Development</td>
-                <td>Original PC/indie prototypes, systems design, custom shaders, tactile input feel</td>
-                <td>Frame-time stability, atmospheric clarity, replayable mechanics</td>
+                <td data-label="Focus Areas">Original PC/indie prototypes, systems design, custom shaders, tactile input feel</td>
+                <td data-label="Engineering Priority">Frame-time stability, atmospheric clarity, replayable mechanics</td>
               </tr>
               <tr>
                 <td>Real-Time 3D &amp; Web</td>
-                <td>Interactive 3D planners, product configurators, high-contrast web apps</td>
-                <td>Instant startup, mobile touch parity, zero unnecessary bloat</td>
+                <td data-label="Focus Areas">Interactive 3D planners, product configurators, high-contrast web apps</td>
+                <td data-label="Engineering Priority">Instant startup, mobile touch parity, zero unnecessary bloat</td>
               </tr>
               <tr>
                 <td>Hardware Companion</td>
-                <td>USB/WebSerial config tools, live telemetry overlays, firmware updaters</td>
-                <td>Offline-first reliability, zero forced cloud accounts</td>
+                <td data-label="Focus Areas">USB/WebSerial config tools, live telemetry overlays, firmware updaters</td>
+                <td data-label="Engineering Priority">Offline-first reliability, zero forced cloud accounts</td>
               </tr>
               <tr>
                 <td>Edge Infrastructure</td>
-                <td>Cloudflare Pages, Workers, lightweight APIs, global static delivery</td>
-                <td>Low latency, strict security headers, predictable uptime</td>
+                <td data-label="Focus Areas">Cloudflare Pages, Workers, lightweight APIs, global static delivery</td>
+                <td data-label="Engineering Priority">Low latency, strict security headers, predictable uptime</td>
               </tr>
             </tbody>
           </table>
@@ -361,6 +410,10 @@
             <p class="section-lead">
               Join our small group of testers to receive early playable builds, web tool previews, and devlog dispatches straight from UMBRYL Studio.
             </p>
+            <div class="trust-strip">
+              <span class="trust-item"><span class="trust-dot"></span>Direct playable builds</span>
+              <span class="trust-item"><span class="trust-dot"></span>Zero spam · Unsubscribe anytime</span>
+            </div>
           </div>
 
           <form class="access-form" data-access-form="UMBRYL Studio Playtests" novalidate>
@@ -448,7 +501,16 @@
       <button type="button" class="icon-close-btn" data-close-dossier aria-label="Close dossier">&times;</button>
     </div>
     <div class="drawer-body">
-      <p id="dossier-summary" style="margin:0 0 1.25rem;font-size:0.93rem;line-height:1.62;color:var(--text-secondary);"></p>
+      <p id="dossier-summary" style="margin:0 0 1.2rem;font-size:0.93rem;line-height:1.62;color:var(--text-secondary);"></p>
+      <div class="readiness-meter" style="margin-bottom:1.35rem;">
+        <div class="readiness-header">
+          <span id="dossier-stage">Build Readiness</span>
+          <span id="dossier-pct" class="readiness-pct">70%</span>
+        </div>
+        <div class="readiness-track" aria-hidden="true">
+          <div id="dossier-bar" class="readiness-fill" style="width:70%;"></div>
+        </div>
+      </div>
       <div class="variant-label">Technical Profile</div>
       <div id="dossier-specs" class="spec-list" style="margin-top:0;padding-top:0.65rem;"></div>
       <div class="variant-label" style="margin-top:0.5rem;">Build Milestones</div>

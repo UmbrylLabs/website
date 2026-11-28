@@ -1,9 +1,9 @@
 /**
  * UMBRYL Ecosystem Interactive Runtime
- * Handles subdomain-aware navigation, global Cmd+K quick-jump palette,
+ * Subdomain-aware navigation, global Cmd+K / "/" quick-jump palette,
  * brushed-metal specular hover sheen, mobile drawer, scroll reveals,
- * division/catalog filters, Labs & Studio dossier drawers, forms,
- * and Store variant selection + Reserve Bag + non-blocking toasts.
+ * live filter counters, Labs & Studio readiness dossiers,
+ * and Store variant selection + thumb-zone Reserve Bag + tactile feedback.
  */
 
 (function () {
@@ -12,7 +12,7 @@
   /**
    * Set PREFER_SUBDOMAINS to true once labs.umbryl.com, studio.umbryl.com,
    * and store.umbryl.com have been attached as Custom Domains in Cloudflare Pages.
-   * Note: Visitors arriving directly on any *.umbryl.com subdomain automatically
+   * Visitors arriving directly on any *.umbryl.com subdomain automatically
    * get full cross-subdomain links even when this flag is false.
    */
   const PREFER_SUBDOMAINS = false;
@@ -123,10 +123,10 @@
       toast.style.transform = "translateY(8px)";
       toast.style.transition = "opacity 180ms ease, transform 180ms ease";
       setTimeout(() => toast.remove(), 200);
-    }, 3800);
+    }, 3600);
   }
 
-  /* ---------- Mobile Nav ---------- */
+  /* ---------- Mobile / Tablet Navigation Drawer ---------- */
 
   function initMobileNav() {
     const toggle = document.getElementById("nav-toggle");
@@ -155,7 +155,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760 && mobileNav.classList.contains("is-open")) {
+      if (window.innerWidth > 960 && mobileNav.classList.contains("is-open")) {
         setOpen(false);
       }
     });
@@ -181,13 +181,13 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
     );
 
     nodes.forEach((node) => observer.observe(node));
   }
 
-  /* ---------- Filterable Program & Catalog Grids ---------- */
+  /* ---------- Filterable Program & Catalog Grids + Live Counter ---------- */
 
   function initFilterableLists() {
     document.querySelectorAll("[data-filter-root]").forEach((root) => {
@@ -195,6 +195,9 @@
       const items = root.querySelectorAll("[data-category]");
       const searchInput = root.querySelector("[data-filter-search]");
       const emptyState = root.querySelector("[data-empty-state]");
+      const countEl = root.querySelector("[data-result-count]");
+      const resetBtns = root.querySelectorAll("[data-reset-filters]");
+      const totalCount = items.length;
       let activeCategory = "all";
 
       function applyFilters() {
@@ -218,6 +221,28 @@
         if (emptyState) {
           emptyState.hidden = visibleCount > 0;
         }
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visibleCount} of ${totalCount}`;
+        }
+
+        const isFiltered = activeCategory !== "all" || Boolean(query);
+        resetBtns.forEach((btn) => {
+          if (btn.hasAttribute("data-auto-hide")) {
+            btn.hidden = !isFiltered;
+          }
+        });
+      }
+
+      function resetAll() {
+        activeCategory = "all";
+        if (searchInput) searchInput.value = "";
+        tabs.forEach((t) => {
+          const isAll = (t.getAttribute("data-filter") || "all").toLowerCase() === "all";
+          t.classList.toggle("is-active", isAll);
+          t.setAttribute("aria-pressed", String(isAll));
+        });
+        applyFilters();
       }
 
       tabs.forEach((tab) => {
@@ -232,9 +257,15 @@
         });
       });
 
+      resetBtns.forEach((btn) => {
+        btn.addEventListener("click", resetAll);
+      });
+
       if (searchInput) {
         searchInput.addEventListener("input", applyFilters);
       }
+
+      applyFilters();
     });
   }
 
@@ -269,13 +300,13 @@
         );
 
         feedback.classList.remove("is-error");
-        feedback.innerHTML = `Registered for <strong>${scope}</strong>. <a href="mailto:hello@umbryl.com?subject=${subject}&body=${body}" style="text-decoration:underline;color:#ffffff;">Send confirmation email</a> to complete dispatch.`;
+        feedback.innerHTML = `✓ Added for <strong>${scope}</strong>. <a href="mailto:hello@umbryl.com?subject=${subject}&body=${body}" style="text-decoration:underline;color:#ffffff;">Confirm via email</a> for priority dispatch.`;
         form.reset();
       });
     });
   }
 
-  /* ---------- Global Quick-Jump Command Palette (Cmd+K / Ctrl+K) ---------- */
+  /* ---------- Global Quick-Jump Command Palette (Cmd+K / Ctrl+K / "/") ---------- */
 
   function initCommandPalette() {
     const COMMAND_INDEX = [
@@ -295,7 +326,7 @@
       { title: "Billet Field Enclosure Case ($78)", sub: "UMB-LB-04 · Bead-blasted aluminum enclosure", tag: "Store", division: "store", hash: "#catalog" },
       { title: "Heavyweight Obsidian Shop Hoodie ($88)", sub: "UMB-AP-01 · 480gsm structured cotton fleece", tag: "Store", division: "store", hash: "#catalog" },
       { title: "Anti-Static Obsidian Bench Mat ($48)", sub: "UMB-TL-03 · 900x400mm ESD assembly surface", tag: "Store", division: "store", hash: "#catalog" },
-      { title: "Studio Founding Supporter Pass ($35)", sub: "UMB-ST-01 · Playtests, stems & credits", tag: "Store", division: "store", hash: "#catalog" },
+      { title: "Studio Founding Supporter Pass ($35)", sub: "UMB-ST-01 · Playtests, stems & milled titanium option", tag: "Store", division: "store", hash: "#catalog" },
     ];
 
     let backdrop = document.getElementById("cmd-backdrop");
@@ -315,12 +346,12 @@
     modal.setAttribute("aria-label", "Quick jump search");
     modal.innerHTML = `
       <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to Labs, Studio, Store, or a SKU..." autocomplete="off" />
-        <button type="button" class="icon-close-btn" id="cmd-close" aria-label="Close quick jump" style="width:30px;height:30px;font-size:1rem;">&times;</button>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Search Labs, Studio, Store, or SKU..." autocomplete="off" />
+        <button type="button" class="icon-close-btn" id="cmd-close" aria-label="Close quick jump">&times;</button>
       </div>
       <div id="cmd-results" class="cmd-results" role="listbox"></div>
       <div class="cmd-footer">
@@ -338,7 +369,8 @@
 
     function renderResults() {
       if (!filtered.length) {
-        resultsEl.innerHTML = '<div style="padding:1.5rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">No matching UMBRYL pages or products.</div>';
+        resultsEl.innerHTML =
+          '<div style="padding:1.5rem;text-align:center;color:var(--text-muted);font-size:0.88rem;">No matching UMBRYL pages or products.</div>';
         return;
       }
 
@@ -423,6 +455,9 @@
     });
 
     document.addEventListener("keydown", (event) => {
+      const tag = (event.target && event.target.tagName) || "";
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (modal.classList.contains("is-open")) {
@@ -430,6 +465,9 @@
         } else {
           openPalette();
         }
+      } else if (event.key === "/" && !isTyping && !modal.classList.contains("is-open")) {
+        event.preventDefault();
+        openPalette();
       } else if (event.key === "Escape" && modal.classList.contains("is-open")) {
         closePalette();
       }
@@ -439,8 +477,8 @@
   /* ---------- Labs & Studio Interactive Dossier Drawer ---------- */
 
   function initDossierDrawer() {
-    const triggers = document.querySelectorAll("[data-open-dossier]");
-    if (!triggers.length) return;
+    const cards = document.querySelectorAll("[data-dossier-card]");
+    if (!cards.length) return;
 
     const backdrop = document.getElementById("dossier-backdrop");
     const drawer = document.getElementById("dossier-drawer");
@@ -449,6 +487,9 @@
     const codeEl = document.getElementById("dossier-code");
     const titleEl = document.getElementById("dossier-title");
     const summaryEl = document.getElementById("dossier-summary");
+    const stageEl = document.getElementById("dossier-stage");
+    const pctEl = document.getElementById("dossier-pct");
+    const barEl = document.getElementById("dossier-bar");
     const specsEl = document.getElementById("dossier-specs");
     const milestonesEl = document.getElementById("dossier-milestones");
     const formEl = document.getElementById("dossier-form");
@@ -460,6 +501,8 @@
       const code = card.getAttribute("data-dossier-code") || "";
       const title = card.getAttribute("data-dossier-title") || "";
       const summary = card.getAttribute("data-dossier-summary") || "";
+      const stage = card.getAttribute("data-dossier-stage") || "Active Development";
+      const progress = Number(card.getAttribute("data-dossier-progress") || 65);
       const rawSpecs = card.getAttribute("data-dossier-specs") || "";
       const rawMilestones = card.getAttribute("data-dossier-milestones") || "";
 
@@ -467,6 +510,12 @@
       if (codeEl) codeEl.textContent = code;
       if (titleEl) titleEl.textContent = title;
       if (summaryEl) summaryEl.textContent = summary;
+      if (stageEl) stageEl.textContent = stage;
+      if (pctEl) pctEl.textContent = `${progress}%`;
+      if (barEl) {
+        barEl.style.width = `${progress}%`;
+        barEl.classList.toggle("readiness-fill--ready", progress >= 90);
+      }
 
       if (specsEl) {
         specsEl.innerHTML = rawSpecs
@@ -514,9 +563,9 @@
       backdrop.classList.remove("is-open");
     }
 
-    triggers.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest("[data-dossier-card]");
+    document.querySelectorAll("[data-open-dossier]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const card = el.closest("[data-dossier-card]");
         if (card) openDossier(card);
       });
     });
@@ -543,13 +592,13 @@
         const subject = encodeURIComponent(`UMBRYL Dossier Updates — ${currentProgram}`);
         const body = encodeURIComponent(`Add ${email} to build updates for ${currentProgram}.`);
         feedbackEl.classList.remove("is-error");
-        feedbackEl.innerHTML = `Subscribed to <strong>${currentProgram}</strong> updates. <a href="mailto:hello@umbryl.com?subject=${subject}&body=${body}" style="text-decoration:underline;color:#fff;">Email team</a>.`;
+        feedbackEl.innerHTML = `✓ Subscribed to <strong>${currentProgram}</strong>. <a href="mailto:hello@umbryl.com?subject=${subject}&body=${body}" style="text-decoration:underline;color:#fff;">Confirm via email</a>.`;
         emailEl.value = "";
       });
     }
   }
 
-  /* ---------- Store Cart / Reserve Bag, Variants & Spec Modal ---------- */
+  /* ---------- Store Cart / Reserve Bag, Variants & Thumb-Zone Bar ---------- */
 
   function initStore() {
     const cartDrawer = document.getElementById("cart-drawer");
@@ -570,6 +619,8 @@
     const cartCountEls = document.querySelectorAll("[data-cart-count]");
     const cartItemsEl = document.getElementById("cart-items");
     const cartSubtotalEl = document.getElementById("cart-subtotal");
+    const mobileBagBar = document.getElementById("mobile-bag-bar");
+    const mobileBagSummary = document.getElementById("mobile-bag-summary");
     const reserveBtn = document.getElementById("cart-reserve-btn");
     const copyBtn = document.getElementById("cart-copy-btn");
     const cartFeedbackEl = document.getElementById("cart-feedback");
@@ -599,6 +650,19 @@
       });
     }
 
+    function flashButtonConfirmation(btn) {
+      if (!btn || btn.dataset.confirming === "1") return;
+      const orig = btn.textContent;
+      btn.dataset.confirming = "1";
+      btn.classList.add("is-confirmed");
+      btn.textContent = "✓ Reserved";
+      setTimeout(() => {
+        btn.classList.remove("is-confirmed");
+        btn.textContent = orig;
+        delete btn.dataset.confirming;
+      }, 1150);
+    }
+
     function renderBag() {
       const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -611,11 +675,18 @@
         cartSubtotalEl.textContent = formatUSD(subtotal);
       }
 
+      if (mobileBagBar && mobileBagSummary) {
+        const hasItems = totalQty > 0;
+        mobileBagBar.classList.toggle("has-items", hasItems);
+        document.body.classList.toggle("has-mobile-bag", hasItems);
+        mobileBagSummary.textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} · ${formatUSD(subtotal)}`;
+      }
+
       if (!cartItemsEl) return;
 
       if (!bag.length) {
         cartItemsEl.innerHTML =
-          '<p style="color:var(--text-muted);font-size:0.9rem;margin:2rem 0;text-align:center;">Your reserve bag is empty. Add gear from the catalog to hold a first-run allocation.</p>';
+          '<p style="color:var(--text-muted);font-size:0.9rem;margin:2rem 0;text-align:center;">Your reserve bag is empty. Add gear from Drop 01 to hold a first-run allocation with $0 charged today.</p>';
         if (reserveBtn) reserveBtn.disabled = true;
         if (copyBtn) copyBtn.disabled = true;
         return;
@@ -639,8 +710,8 @@
               </div>
             </div>
             <div style="text-align:right;">
-              <div class="mono" style="font-size:0.9rem;color:#fff;">${formatUSD(item.price * item.qty)}</div>
-              <button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.5rem;padding:0.25rem 0.6rem;" data-remove-key="${key}">Remove</button>
+              <div class="mono" style="font-size:0.92rem;color:#fff;">${formatUSD(item.price * item.qty)}</div>
+              <button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.5rem;padding:0.25rem 0.65rem;" data-remove-key="${key}">Remove</button>
             </div>
           </div>
         `;
@@ -648,7 +719,7 @@
         .join("");
     }
 
-    function addItem(product, selectedVariant) {
+    function addItem(product, selectedVariant, sourceBtn) {
       const variant = selectedVariant || (product.variants && product.variants[0]) || "Standard";
       const key = itemKey(product.sku, variant);
       const existing = bag.find((item) => itemKey(item.sku, item.variant) === key);
@@ -666,6 +737,7 @@
       persist();
       renderBag();
       popBadges();
+      if (sourceBtn) flashButtonConfirmation(sourceBtn);
       showToast(`Reserved ${product.name} (${variant})`, "View Bag", openDrawer);
     }
 
@@ -700,7 +772,7 @@
       let chosenVariant = (product.variants && product.variants[0]) || "Standard";
 
       if (titleEl) titleEl.textContent = product.name;
-      if (skuEl) skuEl.textContent = `${product.sku} · ${product.category}`;
+      if (skuEl) skuEl.textContent = `${product.sku} · ${product.category} · ${product.batch}`;
       if (descEl) descEl.textContent = product.summary;
       if (priceEl) priceEl.textContent = formatUSD(product.price);
 
@@ -746,7 +818,7 @@
       if (addBtn) {
         addBtn.onclick = () => {
           closeModal();
-          addItem(product, chosenVariant);
+          addItem(product, chosenVariant, null);
         };
       }
 
@@ -781,6 +853,7 @@
         sku: card.getAttribute("data-sku") || "UMB-000",
         name: card.getAttribute("data-name") || "UMBRYL Item",
         category: card.getAttribute("data-category-label") || "Gear",
+        batch: card.getAttribute("data-batch") || "Batch 001",
         price: Number(card.getAttribute("data-price") || 0),
         summary: card.getAttribute("data-summary") || "",
         variantLabel: card.getAttribute("data-variant-label") || "Option",
@@ -817,19 +890,17 @@
       btn.addEventListener("click", () => {
         const product = readProductFromEl(btn);
         if (!product) return;
-        // If product has multiple size/finish choices, open quick-view so shopper picks intentionally;
-        // otherwise add directly with non-blocking toast!
         if (product.variants.length > 1 && btn.hasAttribute("data-choose-variant")) {
           openModal(product);
         } else {
-          addItem(product, product.variants[0]);
+          addItem(product, product.variants[0], btn);
         }
       });
     });
 
-    document.querySelectorAll("[data-quick-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const product = readProductFromEl(btn);
+    document.querySelectorAll("[data-quick-view]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const product = readProductFromEl(el);
         if (product) openModal(product);
       });
     });
@@ -873,7 +944,7 @@
       );
       return `UMBRYL Store First-Run Reservation Request:\n\n${lines.join(
         "\n"
-      )}\n\nEstimated Total: ${formatUSD(subtotal)}\n\nPlease notify me when checkout opens for this allocation.`;
+      )}\n\nEstimated Total: ${formatUSD(subtotal)} ($0 due today)\n\nPlease notify me when checkout opens for this allocation.`;
     }
 
     if (reserveBtn) {
@@ -890,7 +961,7 @@
         if (!bag.length || !cartFeedbackEl) return;
         try {
           await navigator.clipboard.writeText(buildReservationText());
-          cartFeedbackEl.textContent = "Reservation summary copied to clipboard.";
+          cartFeedbackEl.textContent = "✓ Reservation summary copied to clipboard.";
         } catch (_) {
           cartFeedbackEl.textContent = "Use Email Reservation to submit your bag.";
         }
