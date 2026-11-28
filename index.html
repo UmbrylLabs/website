@@ -36,7 +36,7 @@
 
       <div class="nav-actions">
         <button id="home-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -86,12 +86,12 @@
           </p>
           <div class="hero-actions">
             <a href="#divisions" id="hero-explore-btn" class="btn btn-primary">Explore Divisions</a>
-            <a href="/store/" data-umbryl-nav="store" id="hero-store-btn" class="btn btn-secondary">Visit Store</a>
+            <a href="/store/" data-umbryl-nav="store" id="hero-store-btn" class="btn btn-secondary">Visit Store &rarr;</a>
           </div>
         </div>
 
         <figure class="hero-media" style="margin:0;">
-          <img src="/assets/hero-eclipse.jpg" alt="Precision CNC-machined matte black aluminum monolith and titanium ring lit by an eclipse rim light" width="1376" height="768" />
+          <img src="/assets/hero-eclipse.jpg" alt="Precision CNC-machined matte black aluminum monolith and titanium ring lit by an eclipse rim light" width="1376" height="768" fetchpriority="high" />
           <figcaption class="hero-media-caption">
             <span><strong>UMBRYL // CORE</strong></span>
             <span>LABS · STUDIO · STORE</span>
@@ -100,24 +100,36 @@
       </div>
     </section>
 
-    <section aria-label="Ecosystem summary" class="spec-ribbon">
-      <div class="spec-cell">
-        <div class="spec-label">01 // Hardware R&amp;D</div>
+    <nav aria-label="Direct division routes" class="spec-ribbon">
+      <a href="/labs/" data-umbryl-nav="labs" class="spec-cell">
+        <div class="spec-cell-top">
+          <span class="spec-label">01 // Hardware R&amp;D</span>
+          <span class="spec-arrow" aria-hidden="true">&rarr;</span>
+        </div>
         <div class="spec-value">labs.umbryl.com</div>
-      </div>
-      <div class="spec-cell">
-        <div class="spec-label">02 // Software &amp; Games</div>
+      </a>
+      <a href="/studio/" data-umbryl-nav="studio" class="spec-cell">
+        <div class="spec-cell-top">
+          <span class="spec-label">02 // Software &amp; Games</span>
+          <span class="spec-arrow" aria-hidden="true">&rarr;</span>
+        </div>
         <div class="spec-value">studio.umbryl.com</div>
-      </div>
-      <div class="spec-cell">
-        <div class="spec-label">03 // Direct Storefront</div>
+      </a>
+      <a href="/store/" data-umbryl-nav="store" class="spec-cell">
+        <div class="spec-cell-top">
+          <span class="spec-label">03 // Direct Storefront</span>
+          <span class="spec-arrow" aria-hidden="true">&rarr;</span>
+        </div>
         <div class="spec-value">store.umbryl.com</div>
-      </div>
-      <div class="spec-cell">
-        <div class="spec-label">04 // Release Status</div>
-        <div class="spec-value">First-Run Active</div>
-      </div>
-    </section>
+      </a>
+      <a href="#early-access" class="spec-cell">
+        <div class="spec-cell-top">
+          <span class="spec-label">04 // Release Status</span>
+          <span class="spec-arrow" aria-hidden="true">&darr;</span>
+        </div>
+        <div class="spec-value">Drop 01 · Open Reserve</div>
+      </a>
+    </nav>
 
     <section id="divisions" class="section">
       <div class="container">
@@ -134,7 +146,7 @@
         <div class="divisions-grid">
           <a href="/labs/" data-umbryl-nav="labs" id="division-card-labs" class="division-card" data-reveal>
             <div class="division-media">
-              <img src="/assets/labs-hardware.jpg" alt="CNC machined aluminum and carbon fiber modular hardware prototypes on an engineering workbench" loading="lazy" width="1376" height="768" />
+              <img src="/assets/labs-hardware.jpg" alt="CNC machined aluminum and carbon fiber modular hardware prototypes on an engineering workbench" decoding="async" width="1376" height="768" />
             </div>
             <div class="division-body">
               <div class="division-meta">
@@ -159,7 +171,7 @@
 
           <a href="/studio/" data-umbryl-nav="studio" id="division-card-studio" class="division-card" data-reveal>
             <div class="division-media">
-              <img src="/assets/studio-engine.jpg" alt="Atmospheric dark brutalist architecture under a solar eclipse in a real-time 3D game world" loading="lazy" width="1376" height="768" />
+              <img src="/assets/studio-engine.jpg" alt="Atmospheric dark brutalist architecture under a solar eclipse in a real-time 3D game world" decoding="async" width="1376" height="768" />
             </div>
             <div class="division-body">
               <div class="division-meta">
@@ -184,7 +196,7 @@
 
           <a href="/store/" data-umbryl-nav="store" id="division-card-store" class="division-card" data-reveal>
             <div class="division-media">
-              <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision driver kit, machined titanium enclosure, and heavyweight technical fabric" loading="lazy" width="1376" height="768" />
+              <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision driver kit, machined titanium enclosure, and heavyweight technical fabric" decoding="async" width="1376" height="768" />
             </div>
             <div class="division-body">
               <div class="division-meta">
@@ -256,6 +268,10 @@
             <p class="section-lead">
               Choose which UMBRYL divisions you want to follow. We only send substantive updates when hardware runs open, Studio builds go live, or new gear hits the Store.
             </p>
+            <div class="trust-strip">
+              <span class="trust-item"><span class="trust-dot"></span>Zero marketing spam</span>
+              <span class="trust-item"><span class="trust-dot"></span>First-run batch priority</span>
+            </div>
           </div>
 
           <form class="access-form" data-access-form="UMBRYL Ecosystem" novalidate>
