@@ -36,6 +36,15 @@
       </nav>
 
       <div class="nav-actions">
+        <button id="store-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Jump</span>
+          <span class="nav-cmd-kbd">⌘K</span>
+        </button>
+
         <button id="open-cart-btn" type="button" class="nav-cart-btn" data-open-cart aria-label="Open reserve bag">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -77,47 +86,36 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-split">
-        <div>
-          <div class="eyebrow">UMBRYL // STORE · STORE.UMBRYL.COM</div>
-          <h1 class="hero-title">Precision gear, direct from the workshop.</h1>
-          <p class="hero-subtitle">
-            Browse the first-run UMBRYL catalog — machined tools, modular hardware components from UMBRYL Labs, heavyweight apparel, and Studio editions. Reserve your allocation ahead of open checkout.
-          </p>
-          <div class="hero-actions">
-            <a href="#catalog" id="store-browse-btn" class="btn btn-primary">Browse Catalog</a>
-            <button type="button" id="store-hero-bag-btn" class="btn btn-secondary" data-open-cart>
-              <span>View Reserve Bag (<span data-cart-count>0</span>)</span>
-            </button>
+    <!-- Compact Featured-Drop Banner so the catalog sits immediately above the fold -->
+    <section class="hero-store-compact">
+      <div class="container">
+        <div class="store-banner">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.75rem;">UMBRYL // STORE · DROP 01 FIRST RUN</div>
+            <h1 class="store-banner-title">Precision gear, direct from the workshop.</h1>
+            <p class="store-banner-sub">
+              Machined bench tools, UMBRYL Labs hardware components, 480gsm shop apparel, and Studio editions. Reserve your allocation with zero upfront charge.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" id="store-browse-btn" class="btn btn-primary btn-sm">Shop Drop 01</a>
+              <button type="button" id="store-hero-bag-btn" class="btn btn-secondary btn-sm" data-open-cart>
+                <span>Reserve Bag (<span data-cart-count>0</span>)</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <figure class="hero-media" style="margin:0;">
-          <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision screwdriver kit, machined titanium hardware enclosure, and folded matte black fabric" width="1376" height="768" />
-          <figcaption class="hero-media-caption">
-            <span><strong>DROP 01 // FIRST-RUN LINEUP</strong></span>
-            <span>TOOLS · COMPONENTS · APPAREL</span>
-          </figcaption>
-        </figure>
+          <figure class="store-banner-media" style="margin:0;">
+            <img src="/assets/store-gear.jpg" alt="Knurled black aluminum precision driver kit, machined titanium enclosure, and folded matte black fabric" width="1376" height="768" />
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="catalog" class="section section-bordered" data-filter-root>
+    <section id="catalog" class="section-tight" style="padding-top:0.5rem;padding-bottom:5rem;" data-filter-root>
       <div class="container">
-        <div class="section-header" data-reveal>
-          <div>
-            <div class="eyebrow">CATALOG // FIRST RUN</div>
-            <h2 class="section-title">Hardware, tools, and essentials.</h2>
-            <p class="section-lead">
-              All items below are scheduled for our initial direct release. Inspect full specs or add pieces to your Reserve Bag to lock in launch notification and allocation priority.
-            </p>
-          </div>
-        </div>
-
-        <div class="filter-toolbar" data-reveal>
+        <div class="filter-toolbar">
           <div class="filter-tabs" role="group" aria-label="Filter store catalog">
-            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Gear</button>
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Gear (6)</button>
             <button type="button" class="filter-tab" data-filter="tools" aria-pressed="false">Tools</button>
             <button type="button" class="filter-tab" data-filter="components" aria-pressed="false">Components</button>
             <button type="button" class="filter-tab" data-filter="apparel" aria-pressed="false">Apparel</button>
@@ -130,7 +128,7 @@
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input id="store-search" type="search" data-filter-search placeholder="Search tools, titanium, hoodie..." autocomplete="off" />
+            <input id="store-search" type="search" data-filter-search placeholder="Search tools, hoodie, enclosure..." autocomplete="off" />
           </div>
         </div>
 
@@ -143,21 +141,22 @@
             data-sku="UMB-TL-01"
             data-name="Machined Precision Driver Kit"
             data-price="95"
-            data-summary="CNC-machined 6061-T6 knurled aluminum driver with ceramic swivel cap, magnetic 12-bit S2 steel dock, and zero-wobble hex collet."
-            data-specs="Body:CNC 6061-T6 Aluminum|Bits:12x S2 Hardened Steel|Finish:Matte Black Type III|Origin:UMBRYL Labs"
+            data-variant-label="Bit Pack"
+            data-variants="Precision 12-Bit, Torx + Hex 24-Bit"
+            data-summary="CNC-machined 6061-T6 knurled aluminum driver with ceramic swivel cap, magnetic S2 steel dock, and zero-wobble hex collet."
+            data-specs="Body:CNC 6061-T6 Aluminum|Bits:Hardened S2 Tool Steel|Finish:Matte Black Type III|Origin:UMBRYL Labs"
             data-search="machined precision driver kit screwdriver tools s2 steel aluminum bench"
-            data-reveal
           >
             <div class="product-visual">
-              <img src="/assets/store-gear.jpg" alt="Machined Precision Driver Kit" loading="lazy" />
+              <img src="/assets/store-gear.jpg" alt="Machined Precision Driver Kit" />
               <span class="product-sku-overlay">UMB-TL-01</span>
               <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
             </div>
             <div class="product-body">
               <div class="product-category">Tools // Labs Hardware</div>
-              <h3 class="product-name">Machined Precision Driver Kit</h3>
+              <h2 class="product-name">Machined Precision Driver Kit</h2>
               <p class="product-summary">
-                Knurled billet aluminum driver with ceramic bearing cap and weighted magnetic 12-bit S2 steel dock.
+                Knurled billet aluminum driver with ceramic bearing cap and weighted magnetic S2 steel bit dock.
               </p>
               <div class="product-footer">
                 <span class="product-price">$95</span>
@@ -177,19 +176,20 @@
             data-sku="UMB-LB-02"
             data-name="Modular Carbon Rail Starter Kit"
             data-price="165"
+            data-variant-label="Rod Length"
+            data-variants="300mm Standard, 450mm Extended"
             data-summary="Dual 15mm matte carbon rods paired with CNC aluminum rail blocks, quick-lock thumbscrews, and 1/4-20 + M4 mounting plates."
-            data-specs="Rods:15mm 3K Matte Carbon|Clamps:6061-T6 Anodized|Threads:1/4-20 & M4 Grid|Program:LAB-01"
+            data-specs="Rods:15mm 3K Matte Carbon|Clamps:6061-T6 Anodized|Threads:1/4-20 &amp; M4 Grid|Program:LAB-01"
             data-search="modular carbon rail starter kit field rig clamps mounting components labs"
-            data-reveal
           >
             <div class="product-visual">
-              <img src="/assets/labs-hardware.jpg" alt="Modular Carbon Rail Starter Kit" loading="lazy" />
+              <img src="/assets/labs-hardware.jpg" alt="Modular Carbon Rail Starter Kit" />
               <span class="product-sku-overlay">UMB-LB-02</span>
               <span class="status-badge status-badge--active product-status-overlay">Pre-Order</span>
             </div>
             <div class="product-body">
               <div class="product-category">Components // Field Rigs</div>
-              <h3 class="product-name">Modular Carbon Rail Starter Kit</h3>
+              <h2 class="product-name">Modular Carbon Rail Starter Kit</h2>
               <p class="product-summary">
                 15mm carbon rod chassis with knurled CNC clamps and multi-thread accessory plates for sensors and rigs.
               </p>
@@ -211,21 +211,22 @@
             data-sku="UMB-LB-04"
             data-name="Billet Field Enclosure Case"
             data-price="78"
-            data-summary="Bead-blasted brushed aluminum protective enclosure with recessed stainless torx screws and silicone weather seal for portable electronics."
+            data-variant-label="Finish"
+            data-variants="Matte Obsidian, Brushed Titanium"
+            data-summary="Bead-blasted CNC aluminum protective enclosure with chamfered bevels, recessed stainless Torx fasteners, and perimeter silicone weather seal."
             data-specs="Shell:Bead-Blasted Billet|Seal:IP54 Silicone Gasket|Hardware:Torx T8 Stainless|Weight:185g"
             data-search="billet field enclosure case titanium aluminum electronics shell components"
-            data-reveal
           >
             <div class="product-visual">
-              <img src="/assets/hero-eclipse.jpg" alt="Billet Field Enclosure Case" loading="lazy" />
+              <img src="/assets/store-enclosure.jpg" alt="Billet Field Enclosure Case" />
               <span class="product-sku-overlay">UMB-LB-04</span>
               <span class="status-badge status-badge--active product-status-overlay">Pre-Order</span>
             </div>
             <div class="product-body">
               <div class="product-category">Components // Enclosures</div>
-              <h3 class="product-name">Billet Field Enclosure Case</h3>
+              <h2 class="product-name">Billet Field Enclosure Case</h2>
               <p class="product-summary">
-                Machined aluminum electronics enclosure with recessed stainless fasteners and replaceable perimeter seal.
+                Machined aluminum electronics enclosure with chamfered bevels, Torx hardware, and replaceable weather seal.
               </p>
               <div class="product-footer">
                 <span class="product-price">$78</span>
@@ -245,27 +246,29 @@
             data-sku="UMB-AP-01"
             data-name="Heavyweight Obsidian Shop Hoodie"
             data-price="88"
-            data-summary="480gsm structured cotton-fleece pullover in deep matte black with tonal eclipse chest embroidery, reinforced seams, and hidden utility pocket."
-            data-specs="Fabric:480gsm Combed Cotton|Color:Obsidian Matte Black|Mark:Tonal Woven Eclipse|Fit:Structured Boxy"
-            data-search="heavyweight obsidian shop hoodie apparel black sweatshirt clothing"
+            data-variant-label="Select Size"
+            data-variants="S, M, L, XL, XXL"
+            data-summary="480gsm structured cotton-fleece pullover in deep matte black with raglan sleeve mobility, reinforced seams, and hidden utility pocket."
+            data-specs="Fabric:480gsm Combed Cotton|Color:Obsidian Matte Black|Construction:Double-Needle Raglan|Fit:Structured Boxy"
+            data-search="heavyweight obsidian shop hoodie apparel black sweatshirt clothing size"
             data-reveal
           >
             <div class="product-visual">
-              <img src="/assets/store-gear.jpg" alt="Heavyweight Obsidian Shop Hoodie" loading="lazy" />
+              <img src="/assets/store-hoodie.jpg" alt="Heavyweight Obsidian Shop Hoodie" loading="lazy" />
               <span class="product-sku-overlay">UMB-AP-01</span>
               <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
             </div>
             <div class="product-body">
               <div class="product-category">Apparel // Shop Uniform</div>
-              <h3 class="product-name">Heavyweight Obsidian Shop Hoodie</h3>
+              <h2 class="product-name">Heavyweight Obsidian Shop Hoodie</h2>
               <p class="product-summary">
-                480gsm structured fleece pullover with tonal eclipse mark, double-stitched cuffs, and concealed zip pocket.
+                480gsm structured matte fleece pullover with reinforced cuffs, raglan shoulders, and concealed zip pocket.
               </p>
               <div class="product-footer">
                 <span class="product-price">$88</span>
                 <div class="product-actions">
                   <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
-                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag>Reserve</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag data-choose-variant>Select Size</button>
                 </div>
               </div>
             </div>
@@ -279,21 +282,23 @@
             data-sku="UMB-TL-03"
             data-name="Anti-Static Obsidian Bench Mat"
             data-price="48"
-            data-summary="900x400mm vulcanized matte work mat engineered for soldering, hardware assembly, and clean mouse tracking with recessed magnetic parts trays."
-            data-specs="Size:900mm x 400mm x 4mm|Surface:Matte Anti-Glare ESD|Heat Rating:Up to 260°C|Edges:Flush Machined"
-            data-search="anti-static obsidian bench mat desk pad workstation tools soldering"
+            data-variant-label="Size"
+            data-variants="900x400mm Full Desk, 600x350mm Bench"
+            data-summary="Vulcanized matte ESD work mat engineered for soldering, hardware assembly, and clean mouse tracking with molded top-edge magnetic parts trays."
+            data-specs="Surface:Matte Anti-Glare ESD|Trays:10 Recessed Parts Compartments|Heat Rating:Up to 260°C|Thickness:4mm High-Density"
+            data-search="anti-static obsidian bench mat desk pad workstation tools soldering esd"
             data-reveal
           >
             <div class="product-visual">
-              <img src="/assets/labs-hardware.jpg" alt="Anti-Static Obsidian Bench Mat" loading="lazy" />
+              <img src="/assets/store-benchmat.jpg" alt="Anti-Static Obsidian Bench Mat" loading="lazy" />
               <span class="product-sku-overlay">UMB-TL-03</span>
               <span class="status-badge status-badge--ready product-status-overlay">First Run</span>
             </div>
             <div class="product-body">
               <div class="product-category">Tools // Bench Surface</div>
-              <h3 class="product-name">Anti-Static Obsidian Bench Mat</h3>
+              <h2 class="product-name">Anti-Static Obsidian Bench Mat</h2>
               <p class="product-summary">
-                Oversized heat-resistant matte assembly mat for electronics, robotics tear-downs, and gaming setups.
+                Heat-resistant matte ESD assembly surface with molded screw trays for electronics and rig builds.
               </p>
               <div class="product-footer">
                 <span class="product-price">$48</span>
@@ -313,27 +318,29 @@
             data-sku="UMB-ST-01"
             data-name="Studio Founding Supporter Pass"
             data-price="35"
+            data-variant-label="Edition"
+            data-variants="Digital Key, Milled Titanium Token"
             data-summary="Early access pass to UMBRYL Studio game playtests, digital soundtrack stems, wallpaper pack, and founding supporter credit in Project Umbra."
-            data-specs="Includes:Early Playtest Builds|Bonus:Hi-Res Asset & Audio Pack|Credits:Founding Supporter Tag|Delivery:Digital Key"
-            data-search="studio founding supporter pass game project umbra digital edition software"
+            data-specs="Includes:Early Playtest Builds|Bonus:Hi-Res Asset &amp; Audio Pack|Credits:Founding Supporter Tag|Edition:Digital or Titanium Card"
+            data-search="studio founding supporter pass game project umbra digital edition titanium keycard software"
             data-reveal
           >
             <div class="product-visual">
-              <img src="/assets/studio-engine.jpg" alt="Studio Founding Supporter Pass" loading="lazy" />
+              <img src="/assets/store-studio-pass.jpg" alt="Studio Founding Supporter Pass milled titanium keycard" loading="lazy" />
               <span class="product-sku-overlay">UMB-ST-01</span>
-              <span class="status-badge status-badge--active product-status-overlay">Digital</span>
+              <span class="status-badge status-badge--active product-status-overlay">Limited</span>
             </div>
             <div class="product-body">
-              <div class="product-category">Studio // Digital Edition</div>
-              <h3 class="product-name">Studio Founding Supporter Pass</h3>
+              <div class="product-category">Studio // Collector Edition</div>
+              <h2 class="product-name">Studio Founding Supporter Pass</h2>
               <p class="product-summary">
-                Priority access to UMBRYL Studio game playtests, desktop wallpapers, soundtrack previews, and launch credits.
+                Priority access to Studio game playtests, soundtrack stems, and founding credits — optional milled titanium token.
               </p>
               <div class="product-footer">
                 <span class="product-price">$35</span>
                 <div class="product-actions">
                   <button type="button" class="btn btn-ghost btn-sm" data-quick-view>Specs</button>
-                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag>Reserve</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-to-bag data-choose-variant>Options</button>
                 </div>
               </div>
             </div>
@@ -444,7 +451,7 @@
     </div>
   </aside>
 
-  <!-- Quick-View Spec Modal -->
+  <!-- Quick-View Spec & Variant Modal -->
   <div id="spec-modal" class="spec-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" aria-hidden="true">
     <div class="drawer-header">
       <div>
@@ -455,6 +462,10 @@
     </div>
     <div class="modal-body">
       <p id="modal-product-desc" style="margin:0 0 1.25rem;color:var(--text-secondary);font-size:0.95rem;line-height:1.65;"></p>
+      <div id="modal-variant-section" class="variant-section" hidden>
+        <span id="modal-variant-label" class="variant-label">Select Option</span>
+        <div id="modal-variant-group" class="variant-group"></div>
+      </div>
       <div id="modal-product-specs" class="spec-list" style="margin-bottom:1.5rem;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
         <span id="modal-product-price" class="product-price" style="font-size:1.25rem;"></span>

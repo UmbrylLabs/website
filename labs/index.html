@@ -36,6 +36,14 @@
       </nav>
 
       <div class="nav-actions">
+        <button id="labs-cmd-btn" type="button" class="nav-cmd-btn" data-open-cmd aria-label="Quick jump search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Search</span>
+          <span class="nav-cmd-kbd">⌘K</span>
+        </button>
         <a href="#pilot-program" id="labs-pilot-btn" class="btn btn-primary btn-sm nav-desktop-cta">Pilot Testing</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -84,6 +92,10 @@
         </div>
 
         <figure class="hero-media" style="margin:0;">
+          <div class="hero-media-hud">
+            <span>BENCH FEED // 01</span>
+            <span class="hud-pill">REV B · ACTIVE PROTOTYPING</span>
+          </div>
           <img src="/assets/labs-hardware.jpg" alt="Precision CNC aluminum and carbon fiber hardware rig prototype on a dark studio workbench" width="1376" height="768" />
           <figcaption class="hero-media-caption">
             <span><strong>DIVISION 01 // HARDWARE R&amp;D</strong></span>
@@ -119,7 +131,7 @@
             <div class="eyebrow">IN DEVELOPMENT</div>
             <h2 class="section-title">Active hardware programs.</h2>
             <p class="section-lead">
-              Every project moves through CAD, physical machining, and real-world abuse before graduating to limited production in the UMBRYL Store.
+              Inspect any program dossier to review tolerances, fabrication milestones, and field-test readiness before limited runs launch in the Store.
             </p>
           </div>
         </div>
@@ -134,7 +146,17 @@
         </div>
 
         <div class="cards-grid-2">
-          <article class="program-card" data-category="rigs" data-reveal>
+          <article
+            class="program-card"
+            data-category="rigs"
+            data-dossier-card
+            data-dossier-code="LAB-01 // MODULAR RIG"
+            data-dossier-title="Modular Rail &amp; Mounting Chassis"
+            data-dossier-summary="Carbon-tube and anodized 6061-T6 aluminum rail architecture engineered for camera sensors, field telemetry boxes, and quick-change shop test fixtures with zero-play knurled locking collars."
+            data-dossier-specs="Rod Standard:15mm 3K Matte Carbon|Machining:CNC 6061-T6 Aluminum|Surface:Type III Hard Black Anodize|Fasteners:M4 &amp; 1/4-20 Stainless|Tolerance:±0.05mm Clamp Bore|Channel:Store Pre-Order"
+            data-dossier-milestones="Parametric CAD &amp; Clamp Geometry:Done|First CNC Anodized Batch:Done|Outdoor Vibration &amp; Thermal Field Test:Active|Numbered Store Production Run:Next"
+            data-reveal
+          >
             <div class="program-top">
               <span class="program-id">LAB-01 // MODULAR RIG</span>
               <span class="status-badge status-badge--active">Field Test</span>
@@ -161,10 +183,20 @@
                 <span class="spec-item-value">Store First-Run</span>
               </div>
             </div>
-            <a href="mailto:hello@umbryl.com?subject=UMBRYL%20Labs%20%E2%80%94%20LAB-01%20Spec%20Brief" class="btn btn-secondary btn-sm">Request Spec Brief</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Inspect Dossier &amp; Milestones</button>
           </article>
 
-          <article class="program-card" data-category="robotics" data-reveal>
+          <article
+            class="program-card"
+            data-category="robotics"
+            data-dossier-card
+            data-dossier-code="LAB-02 // ROBOTICS PLATFORM"
+            data-dossier-title="Compact Autonomous Rover Frame"
+            data-dossier-summary="Serviceable, low-center-of-gravity rover chassis engineered for outdoor autonomy testing, tool-free battery swaps, and clean shielded internal harness routing paired with UMBRYL Studio telemetry."
+            data-dossier-specs="Deck Plates:3mm Carbon + Aluminum Rails|Power Bay:Quick-Release LiFePO4 Cartridge|Telemetry:Studio Link Console Ready|Ingress Seal:Gasketed Electronics Bay|Serviceability:Single Hex Key Teardown|Stage:Rev B Validation"
+            data-dossier-milestones="Chassis Weight &amp; CG Modeling:Done|Rev A Bench Drive Train:Done|Rev B Outdoor Dust &amp; Load Testing:Active|Pilot Kit Allocation:Next"
+            data-reveal
+          >
             <div class="program-top">
               <span class="program-id">LAB-02 // ROBOTICS PLATFORM</span>
               <span class="status-badge status-badge--active">Prototype Rev B</span>
@@ -191,10 +223,20 @@
                 <span class="spec-item-value">Mechanical Validation</span>
               </div>
             </div>
-            <a href="mailto:hello@umbryl.com?subject=UMBRYL%20Labs%20%E2%80%94%20LAB-02%20Spec%20Brief" class="btn btn-secondary btn-sm">Request Spec Brief</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Inspect Dossier &amp; Milestones</button>
           </article>
 
-          <article class="program-card" data-category="bench" data-reveal>
+          <article
+            class="program-card"
+            data-category="bench"
+            data-dossier-card
+            data-dossier-code="LAB-03 // WORKSTATION"
+            data-dossier-title="Machined Precision Bit &amp; Driver System"
+            data-dossier-summary="Weighted diamond-knurled billet aluminum driver featuring a ceramic low-friction bearing cap, magnetic 12-bit S2 tool steel dock, and zero-wobble hex collet built for daily electronics teardowns."
+            data-dossier-specs="Body:CNC Billet 6061-T6|Bearing:Sealed Ceramic Swivel|Bits:12x Hardened S2 Tool Steel|Dock:Weighted Neodymium Tray|Weight:142g Balanced Grip|Status:Open for Store Reserve"
+            data-dossier-milestones="Knurl Ergonomics &amp; Balance Study:Done|Ceramic Bearing Endurance Test:Done|Final Packaging &amp; QA Sign-off:Done|First-Run Store Reservation:Active"
+            data-reveal
+          >
             <div class="program-top">
               <span class="program-id">LAB-03 // WORKSTATION</span>
               <span class="status-badge status-badge--ready">Pre-Production</span>
@@ -221,10 +263,23 @@
                 <span class="spec-item-value">Reserve via Store</span>
               </div>
             </div>
-            <a href="/store/" data-umbryl-nav="store" data-umbryl-hash="#catalog" class="btn btn-primary btn-sm">View in Store</a>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <a href="/store/" data-umbryl-nav="store" data-umbryl-hash="#catalog" class="btn btn-primary btn-sm">Reserve in Store</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Dossier</button>
+            </div>
           </article>
 
-          <article class="program-card" data-category="bench" data-reveal>
+          <article
+            class="program-card"
+            data-category="bench"
+            data-dossier-card
+            data-dossier-code="LAB-04 // ENCLOSURE"
+            data-dossier-title="Desktop Telemetry &amp; Control Dock"
+            data-dossier-summary="Bead-blasted unibody aluminum desk controller housing magnetic hall-effect rotary encoders, programmable hardware macros, and clean rear USB-C pass-through configured offline via UMBRYL Link."
+            data-dossier-specs="Housing:Unibody Machined Shell|Encoders:Contactless Hall-Effect|Interface:USB-C + WebHID Config|Companion:UMBRYL Link (Studio)|Footprint:140mm x 68mm Weighted|Stage:Ergonomic Prototyping"
+            data-dossier-milestones="Industrial Form &amp; Wrist Angle CAD:Done|Hall-Effect Detent Feel Testing:Active|PCB &amp; Firmware Integration (Studio):Next|Small-Batch Pilot Run:Next"
+            data-reveal
+          >
             <div class="program-top">
               <span class="program-id">LAB-04 // ENCLOSURE</span>
               <span class="status-badge">Concept &amp; CAD</span>
@@ -251,7 +306,7 @@
                 <span class="spec-item-value">Enclosure Ergonomics</span>
               </div>
             </div>
-            <a href="mailto:hello@umbryl.com?subject=UMBRYL%20Labs%20%E2%80%94%20LAB-04%20Spec%20Brief" class="btn btn-secondary btn-sm">Request Spec Brief</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-dossier>Inspect Dossier &amp; Milestones</button>
           </article>
         </div>
       </div>
@@ -365,6 +420,34 @@
       </div>
     </div>
   </footer>
+
+  <!-- Interactive Engineering Dossier Drawer -->
+  <div id="dossier-backdrop" class="overlay-backdrop"></div>
+  <aside id="dossier-drawer" class="cart-drawer" aria-label="Hardware program dossier" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="dossier-code" class="program-id"></div>
+        <h2 id="dossier-title" class="drawer-title" style="margin-top:0.2rem;"></h2>
+      </div>
+      <button type="button" class="icon-close-btn" data-close-dossier aria-label="Close dossier">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p id="dossier-summary" style="margin:0 0 1.25rem;font-size:0.93rem;line-height:1.62;color:var(--text-secondary);"></p>
+      <div class="variant-label">Engineering Specifications</div>
+      <div id="dossier-specs" class="spec-list" style="margin-top:0;padding-top:0.65rem;"></div>
+      <div class="variant-label" style="margin-top:0.5rem;">Development Milestones</div>
+      <div id="dossier-milestones" class="milestone-list"></div>
+    </div>
+    <div class="drawer-footer">
+      <div class="variant-label" style="margin-bottom:0;">Follow This Program</div>
+      <form id="dossier-form" style="display:flex;flex-direction:column;gap:0.65rem;" novalidate>
+        <label for="dossier-email" class="sr-only">Email for build updates</label>
+        <input id="dossier-email" type="email" class="input-field" placeholder="you@domain.com" required />
+        <button type="submit" class="btn btn-primary btn-full btn-sm">Request Spec &amp; Build Updates</button>
+        <div id="dossier-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </aside>
 
   <script src="/scripts/umbryl.js" defer></script>
 </body>
